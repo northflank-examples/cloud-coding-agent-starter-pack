@@ -98,8 +98,8 @@ docker run --rm --env-file .env cloud-agent run-task.sh cursor-cli "Fix the fail
 ## Gotchas when running in the cloud
 
 - Cursor CLI is now Grok Build: the binary is `grok`; the installer also links `agent` (and `cursor-agent` if free) to it. Existing Cursor CLI installs switch with `cursor-agent update --channel grok`. ([source](https://docs.grok.com/build/whats-new))
-- The installer puts links in ~/.local/bin, which you must add to PATH. Linux needs glibc 2.28+; Alpine/musl isn't supported. ([source](https://docs.grok.com/build/overview))
-- Auto-updates by default; pass --no-auto-update or set GROK_DISABLE_AUTOUPDATER in CI/containers. ([source](https://docs.grok.com/build/cli/headless-scripting))
+- The installer links grok and agent (and cursor-agent if free) into ~/.local/bin and adds ~/.local/bin to PATH in your shell rc file (~/.zshrc, ~/.bashrc or ~/.bash_profile, fish config, else ~/.profile); open a new shell, or set PATH yourself in Dockerfiles and non-login shells. Linux needs glibc 2.28+; Alpine/musl isn't supported. ([source](https://docs.grok.com/build/overview))
+- Auto-updates by default; pass --no-auto-update or set GROK_DISABLE_AUTOUPDATER in CI/containers. ([source](https://docs.grok.com/build/settings/reference))
 - The sandbox is off by default; child-network blocking is enforced on Linux only. ([source](https://docs.grok.com/build/features/sandbox))
 - Behind a firewall, allow cli-chat-proxy.grok.com and auth.x.ai (plus x.ai or storage.googleapis.com for install/update); HTTPS_PROXY/HTTP_PROXY/NO_PROXY are honoured. ([source](https://docs.grok.com/build/enterprise))
 - Project rules: .cursor/rules/*.mdc are not loaded according to the AGENTS.md page (copy to .grok/rules/*.md or AGENTS.md); the 2.0.13 changelog says they load by frontmatter. ([source](https://docs.grok.com/build/features/project-rules))

@@ -356,7 +356,7 @@
       },
       "pricing_note": {
         "value": "Included with ChatGPT plans (usage limits apply), or pay-per-token API",
-        "detail": "Included usage with ChatGPT Free, Go, Plus, Pro, Business, Enterprise & Edu plans (allowance per plan; credits/pay-as-you-go on eligible plans); API-key sessions billed at standard API rates, not the ChatGPT allowance.",
+        "detail": "Included usage with ChatGPT Plus ($20/mo), Pro (from $100/mo), Business, and Enterprise & Edu plans (allowance per plan; credits/pay-as-you-go on eligible plans). Free and Go list Codex only in the desktop app, subject to rollout. API-key sessions are billed at standard API rates, not the ChatGPT allowance.",
         "quote": "Your ChatGPT plan includes a usage allowance. ... API-key sessions use separate API pricing, not your ChatGPT allowance.",
         "source": "https://learn.chatgpt.com/docs/pricing"
       },
@@ -640,12 +640,12 @@
           "source": "https://docs.grok.com/build/whats-new"
         },
         {
-          "text": "The installer puts links in ~/.local/bin, which you must add to PATH. Linux needs glibc 2.28+; Alpine/musl isn't supported",
+          "text": "The installer links grok and agent (and cursor-agent if free) into ~/.local/bin and adds ~/.local/bin to PATH in your shell rc file (~/.zshrc, ~/.bashrc or ~/.bash_profile, fish config, else ~/.profile); open a new shell, or set PATH yourself in Dockerfiles and non-login shells. Linux needs glibc 2.28+; Alpine/musl isn't supported",
           "source": "https://docs.grok.com/build/overview"
         },
         {
           "text": "Auto-updates by default; pass --no-auto-update or set GROK_DISABLE_AUTOUPDATER in CI/containers",
-          "source": "https://docs.grok.com/build/cli/headless-scripting"
+          "source": "https://docs.grok.com/build/settings/reference"
         },
         {
           "text": "The sandbox is off by default; child-network blocking is enforced on Linux only",
@@ -737,7 +737,7 @@
       },
       "providers": {
         "value": "75+ providers (Anthropic, OpenAI, Bedrock, Vertex, Azure, OpenRouter, GitHub Copilot, local models and more)",
-        "detail": "75+ providers via AI SDK and Models.dev (Anthropic, OpenAI, Bedrock, Vertex, Azure, OpenRouter, Copilot, GitLab Duo, local models, OpenCode Zen/Go, etc.)",
+        "detail": "75+ providers via AI SDK and Models.dev (Anthropic, OpenAI, Bedrock, Vertex, Azure, OpenRouter, Copilot, GitLab Duo, local models, OpenCode Go, etc.)",
         "quote": "OpenCode uses the AI SDK and Models.dev to support 75+ LLM providers and it supports running local models.",
         "source": "https://opencode.ai/v1/docs/providers/"
       },
@@ -1972,7 +1972,7 @@
         "quote": "GitHub grants you a non‑exclusive, non‑transferable, royalty‑free license to install and run copies of the GitHub Copilot CLI",
         "source": "https://github.com/github/copilot-cli/blob/main/LICENSE.md"
       },
-      "latest_version_checked": "1.0.126",
+      "latest_version_checked": "1.0.127",
       "install": [
         {
           "label": "Install script",
@@ -2190,9 +2190,9 @@
         "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go"
       },
       "auto_approve": {
-        "value": "`crush run` approves permission prompts on its own but refuses dangerous commands unless `-yy` is passed",
-        "detail": "crush run auto-approves its session's permission requests (no flag needed) but still refuses commands on the built-in dangerous list (e.g. curl, ssh, sudo, package managers) unless run with -yy. Interactive TUI: -y/--yolo (skip prompts, dangerous commands blocked), -yy (sysadmin: allow those too), or `permissions allow <tools...>` in crushrc.",
-        "notes": "As of 1.0.0, -y/--yolo and --normal are persistent root flags and appear in `crush run --help`. Source still calls AutoApproveSession for the run's session (internal/app/app.go). The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`.",
+        "value": "`crush run` auto-approves its permission requests (no flag needed); add `-y` to refuse dangerous commands, `-yy` allows everything",
+        "detail": "In 1.0.0, a plain `crush run` auto-approves every permission request in its session, including commands on the built-in dangerous list (curl, ssh, sudo, package managers). With -y/--yolo it skips prompts but refuses those commands; -yy (sysadmin) allows everything with the block list off. The docs say a plain `crush run` refuses dangerous commands unless -yy is given, but the 1.0.0 source does not (see notes). Interactive TUI: -y, -yy, or `permissions allow <tools...>` in crushrc.",
+        "notes": "Checked in the v1.0.0 source: `crush run` starts in normal mode and calls AutoApproveSession (internal/cmd/run.go); only yolo mode refuses dangerous commands (PermissionMode.RefusesDangerous in internal/permission/permission.go, used in internal/agent/tools/bash.go). -y/--yolo has been a persistent root flag since 0.100.0 (--normal since 0.105.0), so both appear in `crush run --help`. The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`.",
         "quote": "The configured mode only shapes interactive sessions: `crush run` always codes, and skips the dangerous command block list only when `-yy` is given.",
         "source": "https://crush.charm.land/configuration/options"
       },
@@ -2308,11 +2308,15 @@
       "run": {
         "version": "crush --version",
         "headless": "crush run \"<task>\"",
-        "unattended": "crush run -q \"Fix the failing tests\"",
+        "unattended": "crush run -y -q \"Fix the failing tests\"",
         "explain": [
           [
             "run",
-            "Run one prompt non-interactively. It approves permission requests for that run, but refuses dangerous commands (curl, ssh, sudo, package managers) unless -yy is added"
+            "Run one prompt non-interactively; it auto-approves the run's permission requests"
+          ],
+          [
+            "-y",
+            "Yolo mode: skip prompts but refuse commands on the dangerous list (curl, ssh, sudo, package managers). Use -yy to allow them too"
           ],
           [
             "-q",
@@ -2322,7 +2326,7 @@
       },
       "container": {
         "install": "ensure_node && npm install -g --prefix \"$HOME/.npm-global\" @charmland/crush",
-        "run": "crush run -q ${CRUSH_MODEL:+-m \"$CRUSH_MODEL\"} \"$prompt\""
+        "run": "crush run -y -q ${CRUSH_MODEL:+-m \"$CRUSH_MODEL\"} \"$prompt\""
       },
       "northflank": {
         "native": false,
@@ -2358,12 +2362,12 @@
           "source": "https://crush.charm.land/reference/cli-reference"
         },
         {
-          "text": "Since 1.0.0, `crush run` refuses commands on the dangerous list (curl, ssh, sudo, package managers) unless run with `-yy`; edit the list with `permissions block` / `permissions unblock` in crushrc",
-          "source": "https://crush.charm.land/configuration/options"
+          "text": "Crush has a built-in dangerous-command list (curl, ssh, sudo, package managers; edit with `permissions block` / `permissions unblock`). `crush run -y` refuses those commands and `-yy` allows everything. The docs say a plain `crush run` also refuses them, but the 1.0.0 source auto-approves them, so pass -y if you want them blocked",
+          "source": "https://crush.charm.land/configuration/permissions"
         }
       ],
       "open_questions": [
-        "Whether `-y`/`-yy` passed to `crush run` changes anything beyond the dangerous-command list (the run is auto-approved either way) is not spelled out; check `crush run --help` on the pinned version.",
+        "Docs say `crush run` skips the dangerous-command block list only with -yy, but the v1.0.0 source auto-approves a plain run's dangerous commands (normal mode + AutoApproveSession) and refuses them only with -y; confirm on the pinned version before relying on it.",
         "No JSON / machine-readable output flag found for `crush run`.",
         "Whether `crush login` (hyper/copilot/openai/grok) works without a browser on a headless server is not documented.",
         "Exact file where API keys entered via the TUI/`crush login` are stored (likely the global data config ~/.local/share/crush/crush.json) is not explicitly documented."

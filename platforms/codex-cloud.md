@@ -18,7 +18,7 @@ Last verified: **2026-12-15** · Official pricing: <https://learn.chatgpt.com/do
 | When idle | not published |
 | Max session | not published |
 | Concurrency | not published |
-| Access | Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled; `codex apply` pulls the diff local |
+| Access | Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled |
 | Git integration | GitHub; GitLab.com (beta); no self-hosted GitHub Enterprise Server |
 | Secrets | Env vars; network secrets via proxy placeholder |
 | Network controls | Package managers / custom domains / unrestricted; Tailscale |
@@ -34,7 +34,7 @@ Last verified: **2026-12-15** · Official pricing: <https://learn.chatgpt.com/do
 - **Environment / image:** Plus/Edu Plus: 2 vCPU / 8 GiB / 8 GiB disk; Pro/Business/Enterprise/Edu: 4 vCPU / 16 GiB / 32 GiB. Vendor docs: "Each cloud task runs in a VM with these default resources: ... Plus, Edu Plus 2 8 GiB 8 GiB ... Pro, Business, Enterprise 4 16 GiB 32 GiB" ([source](https://learn.chatgpt.com/docs/environments/cloud-environments#vm-specifications))
 - **Isolation:** Own VM workspace per task. Vendor docs: "Each new task starts in its own workspace." ([source](https://learn.chatgpt.com/docs/environments/cloud-environments))
 - **Persistence:** Task state recoverable up to 7 days. Vendor docs: "By default, a task's saved VM state is recoverable for up to seven days after you last start a turn or resume the task." ([source](https://learn.chatgpt.com/docs/environments/cloud-environments))
-- **Access:** Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled; `codex apply` pulls the diff local. Vendor docs: "To connect from a local terminal or editor when SSH access is enabled, select Set up SSH next to SSH in the desktop app." ([source](https://learn.chatgpt.com/docs/environments/cloud-environments))
+- **Access:** Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled. Vendor docs: "To connect from a local terminal or editor when SSH access is enabled, select Set up SSH next to SSH in the desktop app." ([source](https://learn.chatgpt.com/docs/environments/cloud-environments))
 - **Git integration:** GitHub; GitLab.com (beta); no self-hosted GitHub Enterprise Server. Vendor docs: "To check out a GitLab.com repository through the repository picker, create a reusable environment" ([source](https://learn.chatgpt.com/docs/environments/cloud-environments))
 
 ## Published pricing (verbatim)

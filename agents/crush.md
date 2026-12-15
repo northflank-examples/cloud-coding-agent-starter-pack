@@ -13,7 +13,7 @@ Last verified: **2026-12-15** · Docs: <https://github.com/charmbracelet/crush#r
 | Licence | FSL-1.1-MIT (source-available) |
 | Models | Anthropic, OpenAI, Gemini, OpenRouter, Bedrock, Vertex, Azure, Groq, Charm Hyper, local models and any OpenAI- or Anthropic-compatible API |
 | Headless command | `crush run "<task>"` |
-| Skip permission prompts | `crush run` approves permission prompts on its own but refuses dangerous commands unless `-yy` is passed |
+| Skip permission prompts | `crush run` auto-approves its permission requests (no flag needed); add `-y` to refuse dangerous commands, `-yy` allows everything |
 | JSON output | not documented |
 | Resume a session | `crush run --continue` / `--session <id>` |
 | Choose a model | `-m provider/model` |
@@ -80,18 +80,19 @@ Work on a branch, let the agent finish without prompts, then commit and push for
 
 ```bash
 git switch -c agent/my-task
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 ```
 
 | Part | What it does |
 | --- | --- |
-| `run` | Run one prompt non-interactively. It approves permission requests for that run, but refuses dangerous commands (curl, ssh, sudo, package managers) unless -yy is added |
+| `run` | Run one prompt non-interactively; it auto-approves the run's permission requests |
+| `-y` | Yolo mode: skip prompts but refuse commands on the dangerous list (curl, ssh, sudo, package managers). Use -yy to allow them too |
 | `-q` | Hide the spinner, so output is clean in logs |
 
 - **Headless mode:** Runs a single prompt non-interactively and exits; output goes to stdout (redirectable). -q/--quiet hides the spinner, -v/--verbose shows logs. Fails with 'no providers configured' if no provider is set up. Documented in CLI help/source, not in the README. Docs: "Run a single prompt in non-interactive mode and exit." ([source](https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go))
 
-- **Permissions:** As of 1.0.0, -y/--yolo and --normal are persistent root flags and appear in `crush run --help`. Source still calls AutoApproveSession for the run's session (internal/app/app.go). The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`. Docs: "The configured mode only shapes interactive sessions: `crush run` always codes, and skips the dangerous command block list only when `-yy` is given." ([source](https://crush.charm.land/configuration/options))
+- **Permissions:** Checked in the v1.0.0 source: `crush run` starts in normal mode and calls AutoApproveSession (internal/cmd/run.go); only yolo mode refuses dangerous commands (PermissionMode.RefusesDangerous in internal/permission/permission.go, used in internal/agent/tools/bash.go). -y/--yolo has been a persistent root flag since 0.100.0 (--normal since 0.105.0), so both appear in `crush run --help`. The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`. Docs: "The configured mode only shapes interactive sessions: `crush run` always codes, and skips the dangerous command block list only when `-yy` is given." ([source](https://crush.charm.land/configuration/options))
 
 ### 4. Or use this repo's container
 
@@ -112,7 +113,7 @@ docker run --rm --env-file .env cloud-agent run-task.sh crush "Fix the failing t
 - Provider list auto-updates from Catwalk; disable with CRUSH_DISABLE_PROVIDER_AUTO_UPDATE=1 for offline/air-gapped containers. ([source](https://crush.charm.land/reference/environment-variables))
 - With a shared `crush server` backend, --yolo is first-wins per workspace. ([source](https://crush.charm.land/advanced/sessions))
 - `crush run` flags are in `crush run --help` and the docs site CLI reference; check them on the version you install. ([source](https://crush.charm.land/reference/cli-reference))
-- Since 1.0.0, `crush run` refuses commands on the dangerous list (curl, ssh, sudo, package managers) unless run with `-yy`; edit the list with `permissions block` / `permissions unblock` in crushrc. ([source](https://crush.charm.land/configuration/options))
+- Crush has a built-in dangerous-command list (curl, ssh, sudo, package managers; edit with `permissions block` / `permissions unblock`). `crush run -y` refuses those commands and `-yy` allows everything. The docs say a plain `crush run` also refuses them, but the 1.0.0 source auto-approves them, so pass -y if you want them blocked. ([source](https://crush.charm.land/configuration/permissions))
 
 ## Sources
 

@@ -99,7 +99,7 @@ aider --message "Fix the failing tests" --yes-always --no-auto-commits
 # Amp
 amp -x "Fix the failing tests"
 # Crush
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 # Factory Droid
 droid exec --auto medium "Fix the failing tests"
 # Gemini CLI

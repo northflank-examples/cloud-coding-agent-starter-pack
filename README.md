@@ -79,7 +79,7 @@ aider --message "Fix the failing tests" --yes-always --no-auto-commits
 # Amp
 amp -x "Fix the failing tests"
 # Crush
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 # Factory Droid
 droid exec --auto medium "Fix the failing tests"
 # Gemini CLI
@@ -152,7 +152,7 @@ There are four kinds of places you can run a coding agent in the cloud:
 | [Ona (formerly Gitpod)](platforms/ona.md) | Cloud dev environment | Codex agent built in; Claude Code etc. inside environments | yes | VM per environment | Yes; stopped environments archived after 3 days by default (Enterprise configurable 1–30 days) | yes | Required: Enterprise runners in your AWS or GCP account | Enterprise via sales (credits); own AWS/GCP |
 | [Daytona](platforms/daytona.md) | Sandbox platform | Claude Code, Codex, OpenCode preinstalled; any agent | yes | Container by default; optional VM | Yes by default; archived after 7 days stopped | yes | Bring your own compute (custom regions) | $0.1656/hr |
 | [E2B](platforms/e2b.md) | Sandbox platform | Templates: Claude Code, Codex, Amp, OpenCode; any agent | yes | Firecracker microVM | Opt-in pause/resume; paused kept indefinitely | yes | Enterprise only (AWS, GCP, Azure) | $0.1656/hr |
-| [Modal Sandboxes](platforms/modal.md) | Sandbox platform | Any agent you install; official Claude Code and OpenCode examples | yes | gVisor or microVM runtime | Volumes; filesystem snapshots (30-day default TTL) | not published | No (not published) | $0.2380/hr |
+| [Modal Sandboxes](platforms/modal.md) | Sandbox platform | Any agent you install; official Claude Code and OpenCode examples | yes | gVisor or microVM runtime (Modal picks if unset) | Volumes; filesystem snapshots (30-day default TTL) | not published | No (not published) | $0.2380/hr |
 | [Sprites (Fly.io)](platforms/sprites.md) | Sandbox platform | Claude Code, Codex, Gemini CLI, Cursor preinstalled; any agent | yes | Hardware-isolated VM | Yes: disk persists; checkpoints | no | No | $0.1067/hr at 25% CPU busy |
 <!-- END GENERATED: overview -->
 
@@ -185,7 +185,7 @@ Platforms that include compute in a subscription, or that are self-hosted, can't
 | --- | --- | --- |
 | [Claude Code on the web](platforms/claude-code-web.md) | included in a subscription | Included in Claude Pro ($20/mo), Max ($100/mo), Ultra ($200/mo), Team and Enterprise; counts toward plan usage limits |
 | [Cursor Cloud Agents](platforms/cursor-cloud-agents.md) | included in a subscription | Premium ($30/mo), Super ($100/mo), Ultra ($200/mo), Teams or Enterprise; Free and Plus don't include cloud agents; usage draws from the plan at the selected model's rate; no separate infrastructure charge is published |
-| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | usage-based credits | Copilot plan (Pro $10/mo to Enterprise $39/seat/mo) plus AI credits per session; compute from GitHub Actions minutes or cloud sandbox usage ($0.000024/vCPU-second, $0.000003/GiB-second, $0.005/GiB-month snapshots), drawing on the account's included compute |
+| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | usage-based credits | Copilot plan (Pro $10/mo, Pro+ $39/mo, Max $100/mo; Business $19 and Enterprise $39 per seat/mo) plus AI credits per session; compute from GitHub Actions minutes or cloud sandbox usage ($0.000024/vCPU-second and $0.000003/GiB-second, both drawing on the account's included compute; snapshots $0.005/GiB-month) |
 | [OpenAI Codex cloud](platforms/codex-cloud.md) | included in a subscription | Included in ChatGPT Plus ($20/mo), Pro ($100–$500/mo), Business and Enterprise; shares the plan's Codex allowance; not available with API keys |
 | [Coder](platforms/coder.md) | self-hosted licence + your cloud | Community edition free (AGPL); Premium per-user licence and AI Premium (custom) prices not published; compute is your own cloud bill |
 | [Ona (formerly Gitpod)](platforms/ona.md) | usage-based credits | Enterprise only, via sales, billed in credits (or bring your own provider keys); runs on runners in your AWS or GCP account; Ona Cloud and the Core plan are retired; new signups closed |
@@ -338,7 +338,7 @@ On Northflank Cloud Harness, create an **Empty sandbox** harness and install it 
 Install it with `npm install -g @charmland/crush`, authenticate with Provider key, e.g. `ANTHROPIC_API_KEY`, then run a task headlessly with no prompts:
 
 ```bash
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 ```
 
 On Northflank Cloud Harness, create an **Empty sandbox** harness and install it with `install-agents.sh crush`. Full guide: [Crush in the cloud](agents/crush.md).

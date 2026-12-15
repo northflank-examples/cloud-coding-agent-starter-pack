@@ -19,7 +19,7 @@ Which coding agents run there, what the environment is built from, how it's isol
 | [Ona (formerly Gitpod)](../platforms/ona.md) | Codex agent built in; Claude Code etc. inside environments | Dev Container config; environment classes defined per runner (sizes not published) | VM per environment | Ona CLI and API |
 | [Daytona](../platforms/daytona.md) | Claude Code, Codex, OpenCode preinstalled; any agent | Snapshots (images); default 1 vCPU / 1 GB, max 4 vCPU / 8 GB per sandbox by default | Container by default; optional VM | Python/TS/Go/Java/Ruby SDKs, REST API, CLI |
 | [E2B](../platforms/e2b.md) | Templates: Claude Code, Codex, Amp, OpenCode; any agent | Custom templates; 10 GiB disk (Hobby), 20 GiB (Pro) by default, up to 25 / 50 GiB | Firecracker microVM | JS/Python SDK, REST API, CLI |
-| [Modal Sandboxes](../platforms/modal.md) | Any agent you install; official Claude Code and OpenCode examples | Any image via `modal.Image` or a registry | gVisor or microVM runtime | Python SDK; JavaScript and Go SDKs (beta); CLI |
+| [Modal Sandboxes](../platforms/modal.md) | Any agent you install; official Claude Code and OpenCode examples | Any image via `modal.Image` or a registry | gVisor or microVM runtime (Modal picks if unset) | Python SDK; JavaScript and Go SDKs (beta); CLI |
 | [Sprites (Fly.io)](../platforms/sprites.md) | Claude Code, Codex, Gemini CLI, Cursor preinstalled; any agent | Ubuntu 25.10, 100 GB volume | Hardware-isolated VM | REST/WebSocket API, SDKs, `sprite` CLI, MCP |
 <!-- END GENERATED: features-agents -->
 
@@ -55,7 +55,7 @@ How you (and your teammates) reach the agent's environment, which git providers 
 | [Claude Code on the web](../platforms/claude-code-web.md) | Web/mobile/desktop UI; `claude --teleport` pulls a session local; no shell/SSH | GitHub (and GHE Server on Team/Enterprise); pushes branches | Env vars; network secrets injected by proxy outside the VM |
 | [Cursor Cloud Agents](../platforms/cursor-cloud-agents.md) | Web/desktop UI; take control of the agent's remote desktop; no direct machine access | GitHub (Cloud and Enterprise Server), GitLab (Cloud and self-hosted), Bitbucket Cloud, Azure DevOps | Env vars, redacted runtime secrets, build secrets, OIDC |
 | [GitHub Copilot cloud agent](../platforms/copilot-cloud-agent.md) | Session logs and PR on GitHub; no shell/SSH | GitHub only; one copilot/ branch per task | Repo/org 'Agents' secrets and variables |
-| [OpenAI Codex cloud](../platforms/codex-cloud.md) | Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled; `codex apply` pulls the diff local | GitHub; GitLab.com (beta); no self-hosted GitHub Enterprise Server | Env vars; network secrets via proxy placeholder |
+| [OpenAI Codex cloud](../platforms/codex-cloud.md) | Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled | GitHub; GitLab.com (beta); no self-hosted GitHub Enterprise Server | Env vars; network secrets via proxy placeholder |
 | [Coder](../platforms/coder.md) | Web terminal, SSH, VS Code, JetBrains, Cursor | Any provider (external auth) | User secrets, Vault integration |
 | [GitHub Codespaces](../platforms/github-codespaces.md) | Browser VS Code, VS Code, JetBrains, `gh codespace ssh` | GitHub only | User/repo/org Codespaces secrets |
 | [Ona (formerly Gitpod)](../platforms/ona.md) | Browser VS Code, VS Code, Cursor, JetBrains, SSH | GitHub, GitLab, Bitbucket, Azure DevOps | Org/project/user secrets |

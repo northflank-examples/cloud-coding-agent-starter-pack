@@ -3,7 +3,7 @@
 VM-based dev environments with a built-in Codex agent, on Ona Cloud or on Enterprise runners in your AWS/GCP account. New customer signups and new Core subscriptions are closed.
 
 <!-- BEGIN GENERATED: platform:ona -->
-Last verified: **2026-12-15** · Official pricing: <https://ona.com/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://ona.com/docs/ona/billing/usage>
 
 ## At a glance
 
@@ -40,9 +40,8 @@ Last verified: **2026-12-15** · Official pricing: <https://ona.com/pricing>
 
 ## Published pricing (verbatim)
 
-- "Contact sales"
-- "Flexible deployment: Run Ona in our cloud or your VPC, whatever your compliance requires."
-- "Fill out the form below and our team will get in touch."
+- "Cost & Budgets is available for Enterprise organizations. The Free and Core usage page has been retired following the Ona Cloud shutdown."
+- "Organizations with credit billing see credit usage and user budgets. Organizations that bring their own provider keys (BYOK) see AI cost usage and user budgets."
 
 ## Caveats
 

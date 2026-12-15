@@ -437,7 +437,7 @@
           "source": "https://learn.chatgpt.com/docs/environments/cloud-environments"
         },
         "access": {
-          "value": "Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled; `codex apply` pulls the diff local",
+          "value": "Web/mobile/desktop UI; HTTP previews; SSH from desktop app when enabled",
           "web_terminal": false,
           "ssh": true,
           "source": "https://learn.chatgpt.com/docs/environments/cloud-environments",
@@ -650,7 +650,7 @@
       },
       "pricing": {
         "model": "usage-credits",
-        "summary": "Copilot plan (Pro $10/mo to Enterprise $39/seat/mo) plus AI credits per session; compute from GitHub Actions minutes or cloud sandbox usage ($0.000024/vCPU-second, $0.000003/GiB-second, $0.005/GiB-month snapshots), drawing on the account's included compute",
+        "summary": "Copilot plan (Pro $10/mo, Pro+ $39/mo, Max $100/mo; Business $19 and Enterprise $39 per seat/mo) plus AI credits per session; compute from GitHub Actions minutes or cloud sandbox usage ($0.000024/vCPU-second and $0.000003/GiB-second, both drawing on the account's included compute; snapshots $0.005/GiB-month)",
         "short": "Copilot plan + AI credits + Actions or cloud sandbox compute",
         "storage": "Actions storage; cloud sandbox snapshots $0.005/GiB-month",
         "plan_fee": "Pro $10/mo; Pro+ $39/mo; Max $100/mo; Business $19/seat; Enterprise $39/seat",
@@ -816,7 +816,7 @@
       "category": "cloud-dev-environment",
       "website": "https://ona.com",
       "docs_url": "https://ona.com/docs/ona/getting-started",
-      "pricing_url": "https://ona.com/pricing",
+      "pricing_url": "https://ona.com/docs/ona/billing/usage",
       "last_verified": "2026-12-15",
       "summary": "VM-based dev environments with a built-in Codex agent, run on Enterprise runners in your own AWS or GCP account. Ona Cloud has shut down, and new customer signups are closed.",
       "features": {
@@ -890,9 +890,8 @@
         "plan_fee": "Contact sales",
         "free_tier": "None (new signups closed)",
         "raw_quotes": [
-          "Contact sales",
-          "Flexible deployment: Run Ona in our cloud or your VPC, whatever your compliance requires.",
-          "Fill out the form below and our team will get in touch."
+          "Cost & Budgets is available for Enterprise organizations. The Free and Core usage page has been retired following the Ona Cloud shutdown.",
+          "Organizations with credit billing see credit usage and user budgets. Organizations that bring their own provider keys (BYOK) see AI cost usage and user budgets."
         ],
         "sources": [
           "https://ona.com/docs/ona/billing/usage",
@@ -1324,8 +1323,8 @@
           "quote": "Sandboxes support custom images just as Functions do. These can be defined using method chaining or by referencing an existing image in an external container registry."
         },
         "isolation": {
-          "value": "gVisor or microVM runtime",
-          "detail": "Sandboxes run on one of two runtimes: gVisor, which handles system calls in userspace, or a microVM with its own Linux kernel isolated through KVM hardware virtualization. Modal recommends the VM runtime for untrusted code that needs the strongest isolation. Sandbox.create takes a runtime parameter (default None); which runtime applies when it is unset is not stated.",
+          "value": "gVisor or microVM runtime (Modal picks if unset)",
+          "detail": "Sandboxes run on one of two runtimes: gVisor, which handles system calls in userspace, or a microVM with its own Linux kernel isolated through KVM hardware virtualization. Modal recommends the VM runtime for untrusted code that needs the strongest isolation. Sandbox.create takes a runtime parameter (\"vm\" or \"gvisor\"); leave it unset and Modal chooses (see https://modal.com/docs/guide/runtime-and-platform).",
           "source": "https://modal.com/docs/guide/sandbox-security-and-isolation",
           "quote": "Modal Sandboxes are isolated from the host and from other workloads by one of the two runtimes we offer: gVisor: gVisor is a container runtime developed by Google that implements the Linux system call interface in userspace. ... VMs: the Sandbox runs in its own microVM with its own Linux kernel, isolated by the CPU's hardware virtualization through the Linux KVM hypervisor."
         },
