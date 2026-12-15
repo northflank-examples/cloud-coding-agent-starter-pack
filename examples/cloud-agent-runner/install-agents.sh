@@ -52,7 +52,7 @@ ensure_node() {
 # BEGIN GENERATED: shell-install
 case " $AGENTS " in *" claude-code "*|*" all "*) curl -fsSL https://claude.ai/install.sh | bash ;; esac
 case " $AGENTS " in *" codex "*|*" all "*) ensure_node && npm install -g --prefix "$HOME/.npm-global" @openai/codex ;; esac
-case " $AGENTS " in *" cursor-cli "*|*" all "*) curl https://cursor.com/install -fsS | bash ;; esac
+case " $AGENTS " in *" cursor-cli "*|*" all "*) curl -fsSL https://x.ai/cli/unified/install.sh | bash ;; esac
 case " $AGENTS " in *" opencode "*|*" all "*) ensure_node && npm install -g --prefix "$HOME/.npm-global" opencode-ai ;; esac
 case " $AGENTS " in *" pi "*|*" all "*) ensure_node && npm install -g --prefix "$HOME/.npm-global" --ignore-scripts @earendil-works/pi-coding-agent ;; esac
 case " $AGENTS " in *" omp "*|*" all "*) curl -fsSL https://omp.sh/install | sh -s -- --binary ;; esac

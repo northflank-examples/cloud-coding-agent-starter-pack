@@ -70,7 +70,7 @@ run_agent() {
       codex exec --sandbox "${CODEX_SANDBOX:-workspace-write}" "$prompt"
       ;;
     cursor-cli)
-      agent -p --force --trust --output-format text "$prompt"
+      grok --no-auto-update -p "$prompt" --always-approve --output-format plain
       ;;
     opencode)
       opencode run --auto ${OPENCODE_MODEL:+-m "$OPENCODE_MODEL"} "$prompt"
@@ -95,7 +95,7 @@ run_agent() {
       copilot -p "$prompt" --allow-all-tools --no-ask-user
       ;;
     crush)
-      crush run -q ${CRUSH_MODEL:+-m "$CRUSH_MODEL"} "$prompt"
+      crush run -y -q ${CRUSH_MODEL:+-m "$CRUSH_MODEL"} "$prompt"
       ;;
     droid)
       droid exec --auto "${DROID_AUTO:-medium}" "$prompt"

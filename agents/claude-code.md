@@ -3,7 +3,7 @@
 Anthropic's terminal coding agent. This guide covers running Claude Code on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:claude-code -->
-Last verified: **2026-10-19** · Docs: <https://code.claude.com/docs/en/overview> · Source: <https://github.com/anthropics/claude-code>
+Last verified: **2026-12-15** · Docs: <https://code.claude.com/docs/en/overview> · Source: <https://github.com/anthropics/claude-code>
 
 ## At a glance
 
@@ -20,10 +20,10 @@ Last verified: **2026-10-19** · Docs: <https://code.claude.com/docs/en/overview
 | Auth on a server | `ANTHROPIC_API_KEY`, or `CLAUDE_CODE_OAUTH_TOKEN` for a subscription |
 | Instructions file | `CLAUDE.md`; reads `AGENTS.md` only when there's no `CLAUDE.md` |
 | Config and credentials | `~/.claude/` and `~/.claude.json`; Linux credentials in `~/.claude/.credentials.json` |
-| Built-in sandbox | Optional: bubblewrap on Linux, Seatbelt on macOS (shell commands only) |
+| Built-in sandbox | Optional: built in on macOS; bubblewrap + socat on Linux/WSL2 (shell commands only) |
 | MCP | Yes: `claude mcp add`, `.mcp.json`, `--mcp-config` |
 | Northflank Cloud Harness | built in |
-| Billing | Claude Pro, Max, Team or Enterprise subscription, or pay-per-token API |
+| Billing | Claude Pro, Max, Ultra, Team or Enterprise subscription, or pay-per-token API |
 
 ## Option 1: Run Claude Code on Northflank Cloud Harness
 
@@ -54,7 +54,7 @@ Pause the harness when you're done: compute stops and the workspace is kept. See
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**npm** (requires Node.js 22+):
+**npm** (requires Node.js 18+):
 
 ```bash
 npm install -g @anthropic-ai/claude-code
@@ -69,9 +69,9 @@ Cloud machines usually can't open a browser login, so use one of these:
 | Method | Environment variables | How |
 | --- | --- | --- |
 | API key (Claude Console) | `ANTHROPIC_API_KEY` | export ANTHROPIC_API_KEY=sk-ant-...; in -p mode the key is always used when present, no browser needed. Required for --bare mode. ([source](https://code.claude.com/docs/en/authentication)) |
-| Subscription (Pro/Max/Team/Enterprise) long-lived OAuth token | `CLAUDE_CODE_OAUTH_TOKEN` | Run `claude setup-token` on a machine with a browser (one-year token, printed not saved), then export CLAUDE_CODE_OAUTH_TOKEN=<token> on the server. Not read in --bare mode. Can only make model requests (no Remote Control / claude.ai connectors). ([source](https://code.claude.com/docs/en/authentication)) |
-| Subscription interactive login over SSH/container | — | Run `claude`, open the printed login URL in any browser, then paste the code shown back into the terminal at 'Paste code here if prompted'. Credentials saved to ~/.claude/.credentials.json (mode 0600) on Linux. ([source](https://code.claude.com/docs/en/authentication)) |
-| Cloud provider (Amazon Bedrock, Google Cloud Agent Platform/Vertex AI, Microsoft Foundry) | `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY` | Set the provider env var plus that provider's normal credentials before running claude; no browser login needed. ([source](https://code.claude.com/docs/en/authentication)) |
+| Subscription (Pro/Max/Ultra/Team/Enterprise) long-lived OAuth token | `CLAUDE_CODE_OAUTH_TOKEN` | Run `claude setup-token` on a machine with a browser (one-year token, printed not saved), then export CLAUDE_CODE_OAUTH_TOKEN=<token> on the server. Not read in --bare mode. Can only make model requests (no Remote Control / claude.ai connectors). ([source](https://code.claude.com/docs/en/authentication)) |
+| Subscription interactive login over SSH/container | — | Run `claude`, open the printed login URL in any browser (press c to copy it), then if the browser shows a login code, paste it into the terminal at 'Paste code here if prompted'. On Linux, credentials are saved to ~/.claude/.credentials.json (mode 0600). ([source](https://code.claude.com/docs/en/authentication)) |
+| Cloud provider (Amazon Bedrock, Google Cloud Agent Platform/Vertex AI, Microsoft Foundry) | `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY` | Set the provider env var plus that provider's normal credentials before running claude, or pick 3rd-party platform at the login prompt (setup wizard for Bedrock and Agent Platform). ([source](https://code.claude.com/docs/en/authentication)) |
 | LLM gateway / proxy bearer token | `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_BASE_URL` | Set ANTHROPIC_BASE_URL to the gateway and ANTHROPIC_AUTH_TOKEN to its bearer token. ([source](https://code.claude.com/docs/en/authentication)) |
 
 ### 3. Run a task headlessly
@@ -128,6 +128,7 @@ docker run --rm --env-file .env cloud-agent run-task.sh claude-code "Fix the fai
 - <https://code.claude.com/docs/en/mcp>
 - <https://code.claude.com/docs/en/memory>
 - <https://code.claude.com/docs/en/permission-modes>
+- <https://code.claude.com/docs/en/sandbox-setup>
 - <https://code.claude.com/docs/en/sandboxing>
 - <https://code.claude.com/docs/en/setup>
 - <https://github.com/anthropics/claude-code/blob/main/LICENSE.md>

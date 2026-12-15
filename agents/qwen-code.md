@@ -3,7 +3,7 @@
 Alibaba's open-source terminal agent, forked from Gemini CLI. This guide covers running Qwen Code on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:qwen-code -->
-Last verified: **2026-10-19** · Docs: <https://qwenlm.github.io/qwen-code-docs/en/users/overview> · Source: <https://github.com/QwenLM/qwen-code>
+Last verified: **2026-12-15** · Docs: <https://qwenlm.github.io/qwen-code-docs/en/users/overview> · Source: <https://github.com/QwenLM/qwen-code>
 
 ## At a glance
 
@@ -23,7 +23,7 @@ Last verified: **2026-10-19** · Docs: <https://qwenlm.github.io/qwen-code-docs/
 | Built-in sandbox | Optional: Docker, Podman or Seatbelt; bubblewrap for tool execution |
 | MCP | Yes: `qwen mcp add` |
 | Northflank Cloud Harness | install in an empty sandbox |
-| Billing | Pay your provider's API rates, or Alibaba Cloud Coding Plan. The free Qwen OAuth tier ended on 2026-04-15 |
+| Billing | Qwen OAuth with a chat.qwen.ai Plus or Pro subscription, Alibaba Cloud Coding Plan or Token Plan, or your provider's API rates |
 
 ## Option 1: Run Qwen Code on Northflank Cloud Harness
 
@@ -70,7 +70,7 @@ Cloud machines usually can't open a browser login, so use one of these:
 | Method | Environment variables | How |
 | --- | --- | --- |
 | OpenAI-compatible API key (any provider or self-hosted endpoint) | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` | export OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL (or set in .env / settings.json env). Precedence: shell export > .env > settings.json env. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/)) |
-| Alibaba Cloud Coding Plan (subscription) | `OPENAI_API_KEY`, `OPENAI_BASE_URL` | Use the sk-sp-... Coding Plan key with endpoint https://coding-intl.dashscope.aliyuncs.com/v1 (international) or https://coding.dashscope.aliyuncs.com/v1 (China), via env vars or settings.json modelProviders. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/)) |
+| Alibaba Cloud Coding Plan (subscription) | `BAILIAN_CODING_PLAN_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL` | Use the sk-sp-... Coding Plan key with endpoint https://coding.dashscope.aliyuncs.com/v1 (China/Beijing) or https://coding-intl.dashscope.aliyuncs.com/v1 (international), via env vars (BAILIAN_CODING_PLAN_API_KEY + OPENAI_BASE_URL + OPENAI_MODEL, with a settings.json modelProviders entry using it as envKey) or OPENAI_API_KEY. The `qwen auth coding-plan` command was removed. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/)) |
 | Provider-specific keys (DashScope, Anthropic, Gemini) | `DASHSCOPE_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` | Set the key and select protocol via security.auth.selectedType (openai\|anthropic\|gemini) and modelProviders in ~/.qwen/settings.json. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/)) |
 
 ### 3. Run a task headlessly
@@ -88,7 +88,7 @@ git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 | `-p` | Headless mode: run the prompt and exit |
 | `--approval-mode yolo` | Approve every action. Use `auto-edit` to approve only file edits |
 
-- **Headless mode:** Documented exit codes: 53 turn-cap exceeded, 55 run-level budget abort, 130 SIGINT; full table not documented. Docs: "Use the `--prompt` (or `-p`) flag to run in headless mode:" ([source](https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/))
+- **Headless mode:** Documented exit codes: 53 turn-cap exceeded, 55 run-level budget abort, 130 SIGINT; full table not documented. In 0.30.1 `--help` marks -p/--prompt deprecated in favour of a positional prompt (one-shot by default); the docs still use -p and it still works. Docs: "Use the `--prompt` (or `-p`) flag to run in headless mode:" ([source](https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/))
 
 - **Permissions:** Use with sandbox (-s / QWEN_SANDBOX) for isolation. Docs: "Set approval mode (`plan`, `default`, `auto-edit`, `auto`, `yolo`)" ([source](https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/))
 
@@ -104,7 +104,7 @@ docker run --rm --env-file .env cloud-agent run-task.sh qwen-code "Fix the faili
 
 ## Gotchas when running in the cloud
 
-- Qwen OAuth free tier was discontinued on 2026-04-15; use an API key or Coding Plan on servers. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/))
+- Qwen OAuth needs a chat.qwen.ai Plus or Pro subscription and a browser sign-in; on servers use an API key, Coding Plan or Token Plan. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/))
 - In CI, SSH, or containers you typically cannot complete the OAuth browser login. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/))
 - npm install requires Node.js 22+. ([source](https://github.com/QwenLM/qwen-code))
 - Env precedence: shell export > .env > settings.json env. ([source](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/))

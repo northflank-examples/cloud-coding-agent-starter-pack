@@ -3,7 +3,7 @@
 Factory's coding agent CLI. This guide covers running Factory Droid on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:droid -->
-Last verified: **2026-10-19** · Docs: <https://docs.factory.com/droid-cli/overview>
+Last verified: **2026-12-15** · Docs: <https://docs.factory.com/droid-cli/overview>
 
 ## At a glance
 
@@ -23,7 +23,7 @@ Last verified: **2026-10-19** · Docs: <https://docs.factory.com/droid-cli/overv
 | Built-in sandbox | Optional: bubblewrap + seccomp on Linux |
 | MCP | Yes: `droid mcp add`, `.factory/mcp.json` |
 | Northflank Cloud Harness | install in an empty sandbox |
-| Billing | Factory Pro, Plus or Max plan |
+| Billing | Free (bring your own inference) or Factory Pro, Plus or Max plan |
 
 ## Option 1: Run Factory Droid on Northflank Cloud Harness
 
@@ -84,11 +84,11 @@ git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 | Part | What it does |
 | --- | --- |
 | `exec` | One-shot run that exits when done. Read-only unless you pass `--auto` |
-| `--auto medium` | Allow edits, installs, builds, tests and local commits. `low` allows edits only; `high` adds pushes and deploys |
+| `--auto medium` | Allow edits, installs, builds, tests and git operations including push and opening PRs. `low` allows edits only; `high` adds force pushes and deploys |
 
 - **Headless mode:** One-shot run that writes to stdout/stderr and exits. Read-only by default. If an action needs more autonomy than allowed, it exits non-zero without making partial changes. Docs: "`droid exec` runs as a one-shot command that completes a task and exits" ([source](https://docs.factory.com/droid-exec/overview))
 
-- **Permissions:** low allows file edits. medium adds installs, builds, tests and local git commits. high adds git push, deploys and migrations. Permission-rule blocks still apply even with --skip-permissions-unsafe. Preview them with `droid rules check`. Docs: "The default is spec-mode, where the agent is only allowed to execute read-only operations; add `--auto` to enable edits and commands, with risk tiers gating what can run." ([source](https://docs.factory.com/droid-exec/overview))
+- **Permissions:** low allows project file edits. medium adds trusted package installs, builds, tests, local git operations, git push and `gh pr create`. high adds force pushes, other remote writes, deploys and migrations. Permission-rule blocks still apply even with --skip-permissions-unsafe. Preview them with `droid rules check`. Docs: "By default the run is read-only: Droid can read files and run read-only commands, but can't edit anything. Add `--auto` to allow edits and commands, with risk tiers gating what can run." ([source](https://docs.factory.com/droid-exec/overview))
 
 ### 4. Or use this repo's container
 
@@ -114,14 +114,15 @@ docker run --rm --env-file .env cloud-agent run-task.sh droid "Fix the failing t
 ## Sources
 
 - <https://docs.factory.com/autonomy-and-safety/sandbox>
+- <https://docs.factory.com/autonomy-and-safety/sandbox.md>
 - <https://docs.factory.com/droid-cli/cli-reference>
 - <https://docs.factory.com/droid-cli/quickstart>
 - <https://docs.factory.com/droid-cli/settings>
 - <https://docs.factory.com/droid-exec/overview>
 - <https://docs.factory.com/harness/agents-md>
 - <https://docs.factory.com/harness/mcp>
-- <https://docs.factory.com/pricing/individuals>
-- <https://www.npmjs.com/package/droid>
+- <https://docs.factory.com/pricing/individuals.md>
+- <https://registry.npmjs.org/droid/latest>
 <!-- END GENERATED: agent:droid -->
 
 ---

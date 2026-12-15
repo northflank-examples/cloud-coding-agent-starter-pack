@@ -3,7 +3,7 @@
 Minimal, extensible open-source terminal coding agent by Mario Zechner. This guide covers running Pi on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:pi -->
-Last verified: **2026-10-19** · Docs: <https://pi.dev/docs/latest> · Source: <https://github.com/earendil-works/pi>
+Last verified: **2026-12-15** · Docs: <https://pi.dev/docs/latest> · Source: <https://github.com/earendil-works/pi>
 
 ## At a glance
 
@@ -117,12 +117,13 @@ docker run --rm --env-file .env cloud-agent run-task.sh pi "Fix the failing test
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/cli.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/containerization.md>
-- <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/environment-variables.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/json.md>
-- <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/providers.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/rpc.md>
 - <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md>
+- <https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/cli.md>
+- <https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/environment-variables.md>
+- <https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/mcp.md>
 - <https://www.npmjs.com/package/@mariozechner/pi-coding-agent>
 <!-- END GENERATED: agent:pi -->
 

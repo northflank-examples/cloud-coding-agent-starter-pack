@@ -3,7 +3,7 @@
 Persistent, hardware-isolated Linux VMs from Fly.io that pause after about 30 s idle and are billed on actual CPU and memory use, with the Claude, Codex, Gemini and Cursor CLIs preinstalled.
 
 <!-- BEGIN GENERATED: platform:sprites -->
-Last verified: **2026-10-19** · Official pricing: <https://fly.io/sprites>
+Last verified: **2026-12-15** · Official pricing: <https://fly.io/sprites>
 
 ## At a glance
 
@@ -17,7 +17,7 @@ Last verified: **2026-10-19** · Official pricing: <https://fly.io/sprites>
 | Persistence | Yes: disk persists; checkpoints |
 | When idle | Pauses after ~30 s idle; no compute charge |
 | Max session | No limit (persistent); task holds up to 1 h, renewable |
-| Concurrency | Per-plan (Hero: 100 running) |
+| Concurrency | Per org, by Fly.io plan: 3 (Free), 100 (Pay As You Go), 2,500 (Team) |
 | Access | `sprite console` shell; no built-in SSH |
 | Git integration | git preinstalled; GitHub connector |
 | Secrets | Connectors via API gateway (agent never sees token) |
@@ -26,20 +26,24 @@ Last verified: **2026-10-19** · Official pricing: <https://fly.io/sprites>
 | Billing model | CPU and RAM actually used |
 | Price (2 vCPU / 4 GiB) | $0.1067/hr at 25% CPU busy |
 | Storage | Hot $0.000683/GB-hr while awake; cold $0.000027/GB-hr while kept |
-| Plan fee | Pay-as-you-go; optional plans (e.g. Hero $100/mo) |
-| Free tier / credits | $30 trial credit |
+| Plan fee | No separate Sprites plan; runs on your Fly.io plan: Free, Pay As You Go ($0/mo), Team ($250/mo incl. $150 usage) |
+| Free tier / credits | $1 trial credit (7 days, no card); Free plan includes $5 of usage/month |
 
 ## Details
 
 - **Coding agents:** Claude Code, Codex, Gemini CLI, Cursor preinstalled; any agent. Vendor docs: "AI/CLI Tools: Claude CLI, Gemini CLI, OpenAI Codex, Cursor" ([source](https://docs.fly.io/sprites/working-with-sprites))
 - **Isolation:** Hardware-isolated VM. Vendor docs: "Sprites are persistent, hardware-isolated Linux environments for running arbitrary code." ([source](https://docs.fly.io/sprites))
 - **Persistence:** Yes: disk persists; checkpoints. Vendor docs: "The split is simple: disk persists, memory does not." ([source](https://docs.fly.io/sprites/concepts/lifecycle))
+- **Concurrency:** Per org, by Fly.io plan: 3 (Free), 100 (Pay As You Go), 2,500 (Team). Vendor docs: "Limits are per-org and come from your Fly.io plan: up to 3 Sprites on Free, 100 on Pay As You Go and 2,500 on Team." ([source](https://fly.io/sprites))
 
 ## Published pricing (verbatim)
 
 - "CPU Time Cumulative CPU usage measured by cpu.stat $0.0385 /CPU-hour"
 - "Memory Time Actual memory usage $0.021875 /GB-hour"
 - "All resources are billed hourly, based on actual usage."
+- "Storage Time Storage usage in GB-hours HOT $0.000683 /GB-hour COLD $0.000027 /GB-hour"
+- "Sprites run on your Fly.io plan (Free, Pay As You Go or Team) and bill at the same metered rates on each. There's no separate Sprites plan to buy."
+- "Limits are per-org and come from your Fly.io plan: up to 3 Sprites on Free, 100 on Pay As You Go and 2,500 on Team."
 
 ## Cost in the standard scenarios
 
@@ -64,6 +68,7 @@ Last verified: **2026-10-19** · Official pricing: <https://fly.io/sprites>
 - <https://docs.fly.io/sprites/integrations/index>
 - <https://docs.fly.io/sprites/keeping-sprites-running>
 - <https://docs.fly.io/sprites/working-with-sprites>
+- <https://fly.io/pricing?view=full>
 - <https://fly.io/sprites>
 <!-- END GENERATED: platform:sprites -->
 

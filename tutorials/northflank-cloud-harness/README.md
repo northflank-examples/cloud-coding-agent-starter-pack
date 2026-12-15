@@ -2,14 +2,14 @@
 
 By the end of this tutorial you'll have a coding agent (Claude Code, Codex, Cursor, OpenCode, Pi, Devin CLI, OMP, or any other agent you install) running in an isolated cloud workspace on Northflank, connected to your repository. You'll work with it from the browser, from your own terminal over SSH, and from VS Code or Cursor. The workspace persists when you pause it, so you can pick up where you left off.
 
-**Time:** about 5 minutes · **Cost:** free projects include one harness (up to 1 vCPU / 1 GB); after that, compute is billed per second with no seat or per-agent fees (2 vCPU / 4 GB is $0.0667/hr) and stops while the harness is paused. See [Northflank's platform page](../../platforms/northflank.md).
+**Time:** about 5 minutes · **Cost:** free projects include one harness; after that, compute is billed per second with no seat or per-agent fees (2 vCPU / 4 GB is $0.0667/hr) and stops while the harness is paused. See [Northflank's platform page](../../platforms/northflank.md).
 
 ## Why a harness instead of a VM?
 
 A Cloud Harness is a workspace built for coding agents:
 
 - **Agent preinstalled:** Claude Code, Codex, Cursor, OpenCode, Pi, Devin CLI or OMP, or an empty sandbox for any other agent (Gemini CLI, Copilot CLI, Amp, goose, Aider, Crush, Factory Droid, Qwen Code...).
-- **Isolated:** each harness runs in its own Kata microVM, with its own kernel.
+- **Isolated:** each harness runs in its own microVM, with its own kernel.
 - **Keeps working without you:** closing your laptop or terminal doesn't stop the agent. Start a task, disconnect, and review it later.
 - **Persistent:** the workspace (5–100 GiB) survives pauses, restarts and redeploys, including the repo, installed dependencies and the agent's sign-in.
 - **Reachable:** web terminal, SSH, and VS Code / Cursor over SSH. Teammates can join a Team-privacy harness.

@@ -12,7 +12,7 @@ Hourly rates don't tell you what your bill will be, so these four standard codin
 <!-- BEGIN GENERATED: scenarios -->
 | Platform | [1 dev, workdays](../scenarios/solo-developer.md) | [10 agents × 1 h](../scenarios/parallel-agents.md) | [100 tasks × 30 min](../scenarios/batch-tasks.md) | [10 × 24/7 (month)](../scenarios/team-always-on.md) |
 | --- | --- | --- | --- | --- |
-| [Northflank Cloud Harness](../platforms/northflank.md) | $14.73 | $0.67 | $3.33 | $516.62 |
+| [Northflank Cloud Harness](../platforms/northflank.md) | $14.06 | $0.67 | $3.33 | $509.93 |
 | [Sprites (Fly.io)](../platforms/sprites.md) | $21.59 | $1.07 | $5.34 | $798.62 |
 | [E2B](../platforms/e2b.md) | $29.15 | $1.66 | $8.28 | $1,208.88 |
 | [Daytona](../platforms/daytona.md) | $30.33 | $1.66 | $8.28 | $1,220.71 |

@@ -10,7 +10,7 @@ A hands-on starter pack that teaches developers **how to run and manage AI codin
 **Agents:** [Claude Code](agents/claude-code.md) · [Codex](agents/codex.md) · [Cursor CLI](agents/cursor-cli.md) · [OpenCode](agents/opencode.md) · [Pi](agents/pi.md) · [OMP](agents/omp.md) · [Devin CLI](agents/devin-cli.md) · [Aider](agents/aider.md) · [Amp](agents/amp.md) · [Crush](agents/crush.md) · [Factory Droid](agents/droid.md) · [Gemini CLI](agents/gemini-cli.md) · [GitHub Copilot CLI](agents/copilot-cli.md) · [goose](agents/goose.md) · [Qwen Code](agents/qwen-code.md)
 
 <!-- BEGIN GENERATED: last-updated -->
-**Last verified:** 2026-10-19. Every fact links to the vendor's own docs and is generated from [`data/agents.json`](data/agents.json) and [`data/platforms.json`](data/platforms.json). Anything a vendor doesn't document is marked as such, never guessed.
+**Last verified:** 2026-12-15. Every fact links to the vendor's own docs and is generated from [`data/agents.json`](data/agents.json) and [`data/platforms.json`](data/platforms.json). Anything a vendor doesn't document is marked as such, never guessed.
 <!-- END GENERATED: last-updated -->
 
 > **Disclosure:** this repository is maintained by [Northflank](https://northflank.com). Northflank Cloud Harness is one of the platforms compared, and has built-in support for Claude Code, Codex, Cursor, OpenCode, Pi, Devin CLI and OMP. To keep it fair, every agent and platform uses the same [methodology](methodology.md), every value links to its source, and corrections from any vendor or user are welcome via [pull request](CONTRIBUTING.md).
@@ -35,7 +35,7 @@ Each agent links to a full guide: Northflank, any VM, or a container; install; b
 | --- | --- | --- | --- | --- | --- | --- |
 | [Claude Code](agents/claude-code.md) | Anthropic | Proprietary | Claude only | `claude -p "<task>"` | `ANTHROPIC_API_KEY`, or `CLAUDE_CODE_OAUTH_TOKEN` for a subscription | [built in](agents/claude-code.md#option-1-run-claude-code-on-northflank-cloud-harness) |
 | [Codex CLI](agents/codex.md) | OpenAI | Apache-2.0 (open source) | OpenAI; others via config | `codex exec "<task>"` | `CODEX_API_KEY`, or `codex login --device-auth` for ChatGPT plans | [built in](agents/codex.md#option-1-run-codex-cli-on-northflank-cloud-harness) |
-| [Cursor CLI](agents/cursor-cli.md) | Cursor (Anysphere) | Proprietary | Models on your Cursor plan | `agent -p "<task>"` | `CURSOR_API_KEY` | [built in](agents/cursor-cli.md#option-1-run-cursor-cli-on-northflank-cloud-harness) |
+| [Grok Build CLI (formerly Cursor CLI)](agents/cursor-cli.md) | SpaceX (Grok Build, formerly Cursor / Anysphere) | Proprietary | Grok and third-party models on your plan | `grok -p "<task>"` | `XAI_API_KEY` | [built in](agents/cursor-cli.md#option-1-run-grok-build-cli-formerly-cursor-cli-on-northflank-cloud-harness) |
 | [OpenCode](agents/opencode.md) | Anomaly (formerly SST) | MIT (open source) | 75+ providers, local models | `opencode run "<task>"` | Provider key, e.g. `ANTHROPIC_API_KEY` | [built in](agents/opencode.md#option-1-run-opencode-on-northflank-cloud-harness) |
 | [Pi](agents/pi.md) | Earendil Works (by Mario Zechner) | MIT (open source) | 20+ providers, custom endpoints | `pi -p "<task>"` | Provider key, e.g. `ANTHROPIC_API_KEY`, or `/login` | [built in](agents/pi.md#option-1-run-pi-on-northflank-cloud-harness) |
 | [OMP](agents/omp.md) | Stencil Labs (by Can Bölük) | MIT (open source) | 60+ providers, local | `omp -p "<task>"` | Provider key, e.g. `ANTHROPIC_API_KEY`, or `omp login <provider>` | [built in](agents/omp.md#option-1-run-omp-on-northflank-cloud-harness) |
@@ -63,8 +63,8 @@ claude -p "Fix the failing tests" --permission-mode acceptEdits \
   --allowedTools "Read,Edit,Write,Bash" --output-format json
 # Codex CLI
 codex exec --sandbox workspace-write "Fix the failing tests"
-# Cursor CLI
-agent -p --force --trust --output-format text "Fix the failing tests"
+# Grok Build CLI (formerly Cursor CLI)
+grok -p "Fix the failing tests" --always-approve --output-format plain
 # OpenCode
 opencode run --auto -m anthropic/claude-sonnet-5-5 "Fix the failing tests"
 # Pi
@@ -79,7 +79,7 @@ aider --message "Fix the failing tests" --yes-always --no-auto-commits
 # Amp
 amp -x "Fix the failing tests"
 # Crush
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 # Factory Droid
 droid exec --auto medium "Fix the failing tests"
 # Gemini CLI
@@ -101,7 +101,7 @@ qwen -p "Fix the failing tests" --approval-mode yolo
 1. In [Northflank](https://app.northflank.com), open a project → **Harnesses** → **Create harness**.
 2. Choose **Claude Code**, **Codex**, **Cursor**, **OpenCode**, **Pi**, **Devin CLI** or **OMP**, or **Empty sandbox** for any other agent.
 3. Pick your repository and branch, choose API key or account sign-in, then click **Create harness**.
-4. The terminal opens in an isolated Kata microVM with a persistent workspace and the agent ready. Closing the tab doesn't pause it, and pausing stops compute while keeping the workspace. Connect over SSH or from VS Code/Cursor too. For an empty-sandbox harness, install your agent with [`install-agents.sh`](examples/cloud-agent-runner/install-agents.sh), e.g. `bash install-agents.sh gemini-cli`.
+4. The terminal opens in an isolated microVM with a persistent workspace and the agent ready. Closing the tab doesn't pause it, and pausing stops compute while keeping the workspace. Connect over SSH or from VS Code/Cursor too. For an empty-sandbox harness, install your agent with [`install-agents.sh`](examples/cloud-agent-runner/install-agents.sh), e.g. `bash install-agents.sh gemini-cli`.
 
 **Anywhere with Docker** (any VM, Kubernetes cluster or container platform):
 
@@ -142,17 +142,17 @@ There are four kinds of places you can run a coding agent in the cloud:
 <!-- BEGIN GENERATED: overview -->
 | Platform | Type | Coding agents | Run any agent CLI? | Isolation | Persistent workspace | SSH access | Run in your own cloud | Price (2 vCPU / 4 GiB) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Northflank Cloud Harness](platforms/northflank.md) | Managed agent harness | Claude Code, Codex, Cursor, OpenCode, Pi, Devin CLI, OMP; any other agent in an empty sandbox | yes | Kata microVM per harness | Yes: persistent workspace volume, 5–100 GiB (on by default) | yes | Yes, self-serve: AWS, AWS European Sovereign Cloud, GCP, Azure, Oracle, Civo, CoreWeave, Nebius; or import your own Kubernetes cluster (BYOK) | $0.0667/hr |
-| [Claude Code on the web](platforms/claude-code-web.md) | Vendor-hosted agent | Claude Code only | no | Isolated VM per session | Setup snapshot cached ~7 days; session files kept while paused | no | Self-hosted runners, public beta (Team/Enterprise) | Included in Claude plans (Pro $20/mo and up) |
-| [Cursor Cloud Agents](platforms/cursor-cloud-agents.md) | Vendor-hosted agent | Cursor agent only | no | Firecracker microVM per agent | Environment snapshots kept 30 days of inactivity | no | Self-hosted machines for tool execution (pools on Enterprise) | Cursor Premium ($30/mo) or higher + model usage at API rates |
-| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | Vendor-hosted agent | Copilot; Claude and Codex agents (preview) | no | Ephemeral GitHub Actions runner | No (ephemeral); pushed commits kept | no | Self-hosted Actions runners (firewall must be disabled) | Copilot plan + Actions minutes + AI credits |
-| [OpenAI Codex cloud](platforms/codex-cloud.md) | Vendor-hosted agent | Codex only | no | Isolated VM workspace per task | Task state recoverable up to 7 days | no | not published | Included in ChatGPT plans (Plus $20/mo and up) |
-| [Coder](platforms/coder.md) | Cloud dev environment | Claude Code, Codex, any terminal agent; Coder Agents | yes | Whatever your template provisions | Defined by template | yes | Self-hosted only | Free (open source) or per-user licence, plus your cloud |
+| [Northflank Cloud Harness](platforms/northflank.md) | Managed agent harness | Claude Code, Codex, Cursor, OpenCode, Pi, Devin CLI, OMP; any other agent in an empty sandbox | yes | MicroVM per harness | Yes: persistent workspace volume, 5–100 GiB (on by default) | yes | Yes, self-serve: AWS, AWS European Sovereign Cloud, GCP, Azure, Oracle, Civo, CoreWeave, Nebius; or import your own Kubernetes cluster (BYOK) | $0.0667/hr |
+| [Claude Code on the web](platforms/claude-code-web.md) | Vendor-hosted agent | Claude Code only | no | Isolated VM per session | Setup snapshot cached (expires after roughly two days); session files kept while paused | no | Self-hosted runners, public beta (Team/Enterprise) | Included in Claude plans (Pro $20/mo and up) |
+| [Cursor Cloud Agents](platforms/cursor-cloud-agents.md) | Vendor-hosted agent | Cursor agent only | no | Firecracker microVM per agent | Environment snapshots kept 30 days of inactivity | no | Self-hosted machines for tool execution (pools on Enterprise) | Premium ($30/mo) or higher; usage from plan allowance |
+| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | Vendor-hosted agent | Copilot; Claude and Codex agents (preview) | no | Isolated cloud sandbox per session, or ephemeral GitHub Actions runner | Cloud sandbox: snapshot kept while stopped, resumable; Actions: ephemeral, pushed commits kept | no | Self-hosted Actions runners (firewall must be disabled) | Copilot plan + AI credits + Actions or cloud sandbox compute |
+| [OpenAI Codex cloud](platforms/codex-cloud.md) | Vendor-hosted agent | Codex only | no | Own VM workspace per task | Task state recoverable up to 7 days | yes | not published | Included in ChatGPT plans (Plus $20/mo and up) |
+| [Coder](platforms/coder.md) | Cloud dev environment | Claude Code, Codex, any terminal agent (registry modules); Coder Agents; Agent Relay for Claude Code / Cursor cloud sessions (beta, Premium) | yes | Whatever your template provisions | Defined by template | yes | Self-hosted only | Free (open source) or per-user licence, plus your cloud |
 | [GitHub Codespaces](platforms/github-codespaces.md) | Cloud dev environment | Any CLI agent you install (devcontainer) | yes | Container on a dedicated VM | Yes; stopped codespaces deleted after 30 days inactive | yes | No | $0.1800/hr (billed as 2 vCPU / RAM not published) |
-| [Ona (formerly Gitpod)](platforms/ona.md) | Cloud dev environment | Codex agent built in; Claude Code etc. inside environments | yes | VM per environment | Yes; archived after 3 days stopped (Core) | yes | Enterprise: runners in your AWS or GCP | Enterprise via sales (credits) |
+| [Ona (formerly Gitpod)](platforms/ona.md) | Cloud dev environment | Codex agent built in; Claude Code etc. inside environments | yes | VM per environment | Yes; stopped environments archived after 3 days by default (Enterprise configurable 1–30 days) | yes | Required: Enterprise runners in your AWS or GCP account | Enterprise via sales (credits); own AWS/GCP |
 | [Daytona](platforms/daytona.md) | Sandbox platform | Claude Code, Codex, OpenCode preinstalled; any agent | yes | Container by default; optional VM | Yes by default; archived after 7 days stopped | yes | Bring your own compute (custom regions) | $0.1656/hr |
 | [E2B](platforms/e2b.md) | Sandbox platform | Templates: Claude Code, Codex, Amp, OpenCode; any agent | yes | Firecracker microVM | Opt-in pause/resume; paused kept indefinitely | yes | Enterprise only (AWS, GCP, Azure) | $0.1656/hr |
-| [Modal Sandboxes](platforms/modal.md) | Sandbox platform | Any agent you install; official Claude Code and OpenCode examples | yes | gVisor or VM runtime (Modal picks if unset) | Volumes; filesystem snapshots (30-day default TTL) | not published | No (not published) | $0.2380/hr |
+| [Modal Sandboxes](platforms/modal.md) | Sandbox platform | Any agent you install; official Claude Code and OpenCode examples | yes | gVisor or microVM runtime (Modal picks if unset) | Volumes; filesystem snapshots (30-day default TTL) | not published | No (not published) | $0.2380/hr |
 | [Sprites (Fly.io)](platforms/sprites.md) | Sandbox platform | Claude Code, Codex, Gemini CLI, Cursor preinstalled; any agent | yes | Hardware-isolated VM | Yes: disk persists; checkpoints | no | No | $0.1067/hr at 25% CPU busy |
 <!-- END GENERATED: overview -->
 
@@ -165,7 +165,7 @@ Four standard coding-agent workloads, priced on every platform that sells comput
 <!-- BEGIN GENERATED: scenarios -->
 | Platform | [1 dev, workdays](scenarios/solo-developer.md) | [10 agents × 1 h](scenarios/parallel-agents.md) | [100 tasks × 30 min](scenarios/batch-tasks.md) | [10 × 24/7 (month)](scenarios/team-always-on.md) |
 | --- | --- | --- | --- | --- |
-| [Northflank Cloud Harness](platforms/northflank.md) | $14.73 | $0.67 | $3.33 | $516.62 |
+| [Northflank Cloud Harness](platforms/northflank.md) | $14.06 | $0.67 | $3.33 | $509.93 |
 | [Sprites (Fly.io)](platforms/sprites.md) | $21.59 | $1.07 | $5.34 | $798.62 |
 | [E2B](platforms/e2b.md) | $29.15 | $1.66 | $8.28 | $1,208.88 |
 | [Daytona](platforms/daytona.md) | $30.33 | $1.66 | $8.28 | $1,220.71 |
@@ -183,12 +183,12 @@ Platforms that include compute in a subscription, or that are self-hosted, can't
 <!-- BEGIN GENERATED: subscription -->
 | Platform | Pricing model | What you pay |
 | --- | --- | --- |
-| [Claude Code on the web](platforms/claude-code-web.md) | included in a subscription | Included in Claude Pro ($20/mo), Max (from $100/mo), Team and Enterprise; counts toward plan usage limits |
-| [Cursor Cloud Agents](platforms/cursor-cloud-agents.md) | included in a subscription | Cursor Premium ($30/mo), Super ($100/mo), Ultra ($200/mo), Teams or Enterprise; Free and Plus don't include cloud agents; model usage billed at API pricing; infrastructure included |
-| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | usage-based credits | Copilot plan (Pro $10/mo to Enterprise $39/seat/mo) plus GitHub Actions minutes and AI credits per session |
+| [Claude Code on the web](platforms/claude-code-web.md) | included in a subscription | Included in Claude Pro ($20/mo), Max ($100/mo), Ultra ($200/mo), Team and Enterprise; counts toward plan usage limits |
+| [Cursor Cloud Agents](platforms/cursor-cloud-agents.md) | included in a subscription | Premium ($30/mo), Super ($100/mo), Ultra ($200/mo), Teams or Enterprise; Free and Plus don't include cloud agents; usage draws from the plan at the selected model's rate; no separate infrastructure charge is published |
+| [GitHub Copilot cloud agent](platforms/copilot-cloud-agent.md) | usage-based credits | Copilot plan (Pro $10/mo, Pro+ $39/mo, Max $100/mo; Business $19 and Enterprise $39 per seat/mo) plus AI credits per session; compute from GitHub Actions minutes or cloud sandbox usage ($0.000024/vCPU-second and $0.000003/GiB-second, both drawing on the account's included compute; snapshots $0.005/GiB-month) |
 | [OpenAI Codex cloud](platforms/codex-cloud.md) | included in a subscription | Included in ChatGPT Plus ($20/mo), Pro ($100–$500/mo), Business and Enterprise; shares the plan's Codex allowance; not available with API keys |
-| [Coder](platforms/coder.md) | self-hosted licence + your cloud | Community edition free (AGPL); Premium per-user licence (price not published); compute is your own cloud bill |
-| [Ona (formerly Gitpod)](platforms/ona.md) | usage-based credits | Enterprise via sales, billed in credits; legacy Core plan billed in OCUs (price per OCU not published); new signups closed |
+| [Coder](platforms/coder.md) | self-hosted licence + your cloud | Community edition free (AGPL); Premium per-user licence and AI Premium (custom) prices not published; compute is your own cloud bill |
+| [Ona (formerly Gitpod)](platforms/ona.md) | usage-based credits | Enterprise only, via sales, billed in credits (or bring your own provider keys); runs on runners in your AWS or GCP account; Ona Cloud and the Core plan are retired; new signups closed |
 <!-- END GENERATED: subscription -->
 
 **Key takeaways (for these assumptions):**
@@ -262,15 +262,15 @@ codex exec --sandbox workspace-write "Fix the failing tests"
 
 On Northflank Cloud Harness, choose **Codex** when you create a harness and it's preinstalled. Full guide: [Codex CLI in the cloud](agents/codex.md).
 
-### How do I run Cursor CLI in the cloud?
+### How do I run Grok Build CLI (formerly Cursor CLI) in the cloud?
 
-Install it with `curl https://cursor.com/install -fsS | bash`, authenticate with `CURSOR_API_KEY`, then run a task headlessly with no prompts:
+Install it with `curl -fsSL https://x.ai/cli/unified/install.sh | bash`, authenticate with `XAI_API_KEY`, then run a task headlessly with no prompts:
 
 ```bash
-agent -p --force --trust --output-format text "Fix the failing tests"
+grok -p "Fix the failing tests" --always-approve --output-format plain
 ```
 
-On Northflank Cloud Harness, choose **Cursor** when you create a harness and it's preinstalled. Full guide: [Cursor CLI in the cloud](agents/cursor-cli.md).
+On Northflank Cloud Harness, choose **Cursor** when you create a harness and it's preinstalled. Full guide: [Grok Build CLI (formerly Cursor CLI) in the cloud](agents/cursor-cli.md).
 
 ### How do I run OpenCode in the cloud?
 
@@ -338,7 +338,7 @@ On Northflank Cloud Harness, create an **Empty sandbox** harness and install it 
 Install it with `npm install -g @charmland/crush`, authenticate with Provider key, e.g. `ANTHROPIC_API_KEY`, then run a task headlessly with no prompts:
 
 ```bash
-crush run -q "Fix the failing tests"
+crush run -y -q "Fix the failing tests"
 ```
 
 On Northflank Cloud Harness, create an **Empty sandbox** harness and install it with `install-agents.sh crush`. Full guide: [Crush in the cloud](agents/crush.md).

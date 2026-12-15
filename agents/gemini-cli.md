@@ -3,7 +3,7 @@
 Google's open-source terminal agent for Gemini models. This guide covers running Gemini CLI on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:gemini-cli -->
-Last verified: **2026-10-19** · Docs: <https://www.geminicli.com/docs/> · Source: <https://github.com/google-gemini/gemini-cli>
+Last verified: **2026-12-15** · Docs: <https://www.geminicli.com/docs/> · Source: <https://github.com/google-gemini/gemini-cli>
 
 ## At a glance
 

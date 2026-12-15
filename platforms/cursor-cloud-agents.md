@@ -3,7 +3,7 @@
 Cursor runs its own agent in per-agent Firecracker microVMs on AWS. Cloud agents need Cursor Premium ($30/mo) or higher; model usage is billed at API pricing, and the infrastructure is included.
 
 <!-- BEGIN GENERATED: platform:cursor-cloud-agents -->
-Last verified: **2026-10-19** · Official pricing: <https://cursor.com/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://cursor.com/pricing>
 
 ## At a glance
 
@@ -19,14 +19,14 @@ Last verified: **2026-10-19** · Official pricing: <https://cursor.com/pricing>
 | Max session | not published |
 | Concurrency | No published limit |
 | Access | Web/desktop UI; take control of the agent's remote desktop; no direct machine access |
-| Git integration | GitHub, GitLab, Bitbucket Cloud, Azure DevOps |
+| Git integration | GitHub (Cloud and Enterprise Server), GitLab (Cloud and self-hosted), Bitbucket Cloud, Azure DevOps |
 | Secrets | Env vars, redacted runtime secrets, build secrets, OIDC |
 | Network controls | All / default + allowlist / allowlist only; Tailscale, PrivateLink |
 | Run in your own cloud | Self-hosted machines for tool execution (pools on Enterprise) |
 | Billing model | included in a subscription |
-| Price (2 vCPU / 4 GiB) | Cursor Premium ($30/mo) or higher + model usage at API rates |
+| Price (2 vCPU / 4 GiB) | Premium ($30/mo) or higher; usage from plan allowance |
 | Storage | Included |
-| Plan fee | Premium ($30/mo) or higher; Teams $30+/user/mo |
+| Plan fee | Premium ($30/mo) or higher; Teams seats $30/$100/$200 per user/mo |
 | Free tier / credits | None |
 
 ## Details
@@ -36,16 +36,17 @@ Last verified: **2026-10-19** · Official pricing: <https://cursor.com/pricing>
 - **Persistence:** Environment snapshots kept 30 days of inactivity. Vendor docs: "Environment snapshots are stored for a maximum of 30 days of inactivity." ([source](https://cursor.com/docs/cloud-agent/security-network))
 - **Concurrency:** No published limit. Vendor docs: "You can run as many agents as you want in parallel" ([source](https://cursor.com/docs/cloud-agent))
 - **Access:** Web/desktop UI; take control of the agent's remote desktop; no direct machine access. Vendor docs: "Remote desktop control" ([source](https://cursor.com/docs/cloud-agent/capabilities))
+- **Git integration:** GitHub (Cloud and Enterprise Server), GitLab (Cloud and self-hosted), Bitbucket Cloud, Azure DevOps. Vendor docs: "Set up GitHub Cloud and Enterprise Server, GitLab Cloud and self-hosted, Bitbucket Cloud, or Azure DevOps." ([source](https://cursor.com/docs/cloud-agent))
 
 ## Published pricing (verbatim)
 
-- "Cloud Agents are charged at API pricing for the selected model."
-- "Cursor-managed Cloud Agents include the execution infrastructure."
-- "Plans: Free $0, Plus $8, Premium $30, Super $100, Ultra $200, Teams $30+/user, Enterprise; "Cloud agents & automations" is not included on Free or Plus"
+- "Free $0 /month ... Plus $8 /month ... Premium $30 /month ... Super $100 /month ... Ultra $200 /month"
+- "Cloud agents & automations not included not included included included included"
+- "Third-party models in Grok Build are billed separately"
 
 ## Caveats
 
-- Cursor's plans changed in 2026 (Free, Plus, Premium, Super, Ultra, Teams, Enterprise); cloud agents start at Premium. Check the pricing page for current names and prices.
+- Cursor's docs and pricing URLs now redirect to grok.com, where the product is called Grok Build; plan names (Free, Plus, Premium, Super, Ultra, Teams, Enterprise) and prices are unchanged, and cloud agents start at Premium.
 - VM size, maximum run duration and idle timer values are not published.
 
 ## Sources

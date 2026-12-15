@@ -3,7 +3,7 @@
 Persistent sandboxes (containers by default, optional VMs) managed by SDK, API or CLI. The default snapshot preinstalls Claude Code, Codex and OpenCode.
 
 <!-- BEGIN GENERATED: platform:daytona -->
-Last verified: **2026-10-19** · Official pricing: <https://www.daytona.io/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://www.daytona.io/pricing>
 
 ## At a glance
 
@@ -36,7 +36,11 @@ Last verified: **2026-10-19** · Official pricing: <https://www.daytona.io/prici
 
 ## Published pricing (verbatim)
 
-- "CPU $0.0504/vCPU-hr and memory $0.0162/GiB-hr, per second (as verified 2026-10-14 in agent-sandbox-pricing)"
+- "Compute vCPU $0.0504/h"
+- "Memory GiB $0.0162/h"
+- "Storage GiB $0.000108/h ... Price per GiB after first 5 free"
+- "All billing is calculated per second."
+- "$200 in free compute included."
 
 ## Cost in the standard scenarios
 
