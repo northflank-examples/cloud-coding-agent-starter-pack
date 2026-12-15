@@ -84,7 +84,7 @@
         },
         "isolation": {
           "value": "MicroVM per harness",
-          "detail": "Each harness runs in its own microVM with its own kernel. Northflank's sandbox product page says its microVMs run on Cloud Hypervisor. On BYOC, harnesses need a supported microVM runtime on the cluster and nodes that can run it (bare metal or nested virtualisation); Northflank's cluster sandbox setup installs Kata Containers (microVM) and gVisor.",
+          "detail": "Each harness runs in its own microVM with its own kernel. The microVMs run on Cloud Hypervisor. On BYOC, harnesses need a supported microVM runtime on the cluster and nodes that can run it (bare metal or nested virtualisation); Northflank's cluster sandbox setup installs Kata Containers (microVM) and gVisor.",
           "quote": "Each Harness runs in its own isolated microVM, separating its workloads from other Harnesses and the underlying host infrastructure.",
           "source": "https://northflank.com/blog/how-to-run-remote-coding-agents"
         },
