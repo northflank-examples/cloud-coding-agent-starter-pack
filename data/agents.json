@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-15",
   "northflank_harness": {
     "type_enum": [
       "codex",
@@ -36,7 +36,7 @@
         "quote": "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service.",
         "source": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md"
       },
-      "latest_version_checked": "2.1.301",
+      "latest_version_checked": "2.1.347",
       "install": [
         {
           "label": "Install script",
@@ -48,8 +48,8 @@
         {
           "label": "npm",
           "command": "npm install -g @anthropic-ai/claude-code",
-          "requirements": "Node.js 22+",
-          "quote": "The npm package requires Node.js 22 or later.",
+          "requirements": "Node.js 18+",
+          "quote": "The npm package requires Node.js 18 or later.",
           "source": "https://code.claude.com/docs/en/setup"
         }
       ],
@@ -104,10 +104,10 @@
         "source": "https://code.claude.com/docs/en/authentication"
       },
       "sandbox": {
-        "value": "Optional: bubblewrap on Linux, Seatbelt on macOS (shell commands only)",
-        "detail": "Optional built-in Bash sandbox: Seatbelt on macOS, bubblewrap (+ socat) on Linux/WSL2; enable with /sandbox or settings. Covers shell commands only (not file tools, MCP, hooks). In unprivileged containers set sandbox.enableWeakerNestedSandbox=true.",
-        "quote": "**Linux and WSL2**: the sandbox relies on `bubblewrap` and `socat`",
-        "source": "https://code.claude.com/docs/en/sandboxing"
+        "value": "Optional: built in on macOS; bubblewrap + socat on Linux/WSL2 (shell commands only)",
+        "detail": "Optional Bash sandboxing, off until enabled (/sandbox or settings). macOS needs nothing installed; Linux/WSL2 need bubblewrap and socat. Covers Bash, PowerShell and Monitor commands (not Read/Edit/Write tools, hooks or local MCP servers). Docs say it isn't a security boundary. In unprivileged containers set sandbox.enableWeakerNestedSandbox=true.",
+        "quote": "Install bubblewrap and socat, two programs the Linux sandbox uses.",
+        "source": "https://code.claude.com/docs/en/sandbox-setup"
       },
       "mcp": {
         "value": "Yes: `claude mcp add`, `.mcp.json`, `--mcp-config`",
@@ -116,9 +116,9 @@
         "source": "https://code.claude.com/docs/en/mcp"
       },
       "pricing_note": {
-        "value": "Claude Pro, Max, Team or Enterprise subscription, or pay-per-token API",
-        "detail": "Requires a paid Claude subscription (Pro, Max, Team, Enterprise) or Claude Console API (pay-per-token); free claude.ai plan excluded. Cloud-provider usage billed by that provider.",
-        "quote": "Claude Code requires a Pro, Max, Team, Enterprise, or Console account. The free claude.ai plan does not include Claude Code access.",
+        "value": "Claude Pro, Max, Ultra, Team or Enterprise subscription, or pay-per-token API",
+        "detail": "Requires a paid Claude subscription (Pro, Max, Ultra, Team, Enterprise) or Claude Console API (pay-per-token); free claude.ai plan excluded. Cloud-provider usage billed by that provider.",
+        "quote": "Claude Code requires a Pro, Max, Ultra, Team, Enterprise, or Console account. The free claude.ai plan does not include Claude Code access.",
         "source": "https://code.claude.com/docs/en/setup"
       },
       "providers_short": "Claude only",
@@ -139,7 +139,7 @@
           "source": "https://code.claude.com/docs/en/authentication"
         },
         {
-          "method": "Subscription (Pro/Max/Team/Enterprise) long-lived OAuth token",
+          "method": "Subscription (Pro/Max/Ultra/Team/Enterprise) long-lived OAuth token",
           "env": [
             "CLAUDE_CODE_OAUTH_TOKEN"
           ],
@@ -150,8 +150,8 @@
         {
           "method": "Subscription interactive login over SSH/container",
           "env": [],
-          "how": "Run `claude`, open the printed login URL in any browser, then paste the code shown back into the terminal at 'Paste code here if prompted'. Credentials saved to ~/.claude/.credentials.json (mode 0600) on Linux.",
-          "quote": "This happens when the browser can't reach Claude Code's local callback server, which is common in WSL2, SSH sessions, and containers.",
+          "how": "Run `claude`, open the printed login URL in any browser (press c to copy it), then if the browser shows a login code, paste it into the terminal at 'Paste code here if prompted'. On Linux, credentials are saved to ~/.claude/.credentials.json (mode 0600).",
+          "quote": "If your browser shows a login code instead of redirecting back after you sign in, paste it into the terminal at the `Paste code here if prompted` prompt.",
           "source": "https://code.claude.com/docs/en/authentication"
         },
         {
@@ -161,8 +161,8 @@
             "CLAUDE_CODE_USE_VERTEX",
             "CLAUDE_CODE_USE_FOUNDRY"
           ],
-          "how": "Set the provider env var plus that provider's normal credentials before running claude; no browser login needed.",
-          "quote": "set the required environment variables before running `claude`, or select **3rd-party platform** at the login prompt, which launches an interactive setup wizard for Bedrock and Vertex AI. No browser login is needed.",
+          "how": "Set the provider env var plus that provider's normal credentials before running claude, or pick 3rd-party platform at the login prompt (setup wizard for Bedrock and Agent Platform).",
+          "quote": "set the required environment variables before running `claude`. You can also select **3rd-party platform** at the login prompt, which launches an interactive setup wizard for Bedrock and Agent Platform.",
           "source": "https://code.claude.com/docs/en/authentication"
         },
         {
@@ -254,10 +254,10 @@
       ],
       "open_questions": [
         "Exact Bedrock/Vertex/Foundry companion env vars (AWS_REGION, ANTHROPIC_VERTEX_PROJECT_ID, CLOUD_ML_REGION etc.) not verified in this pass; see provider pages.",
-        "npm latest (2.1.301) may differ from the native installer 'stable' channel version.",
+        "npm latest (2.1.347) may differ from the native installer 'stable' channel version.",
         "Which environments count as a 'recognized sandbox' that skips the root check is not enumerated in the fetched docs."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`ANTHROPIC_API_KEY`, or `CLAUDE_CODE_OAUTH_TOKEN` for a subscription"
     },
     {
@@ -275,7 +275,7 @@
         "quote": "This repository is licensed under the Apache-2.0 License.",
         "source": "https://github.com/openai/codex"
       },
-      "latest_version_checked": "0.163.0",
+      "latest_version_checked": "0.177.4",
       "install": [
         {
           "label": "npm",
@@ -321,7 +321,7 @@
       "model_flag": {
         "value": "`-m, --model`",
         "detail": "--model / -m <model>",
-        "quote": "Override the model set in configuration (for example `gpt-6.1-sol`).",
+        "quote": "Override the model set in configuration (for example `gpt-6.2-sol`).",
         "source": "https://learn.chatgpt.com/docs/developer-commands?surface=cli"
       },
       "providers": {
@@ -356,8 +356,8 @@
       },
       "pricing_note": {
         "value": "Included with ChatGPT plans (usage limits apply), or pay-per-token API",
-        "detail": "Included with ChatGPT Free, Go, Plus, Pro, Business, Edu, Enterprise plans (usage limits apply per plan); API-key usage billed at standard API rates.",
-        "quote": "ChatGPT Work and Codex are included in your ChatGPT Free, Go, Plus, Pro, Business, Edu, or Enterprise plan",
+        "detail": "Included usage with ChatGPT Free, Go, Plus, Pro, Business, Enterprise & Edu plans (allowance per plan; credits/pay-as-you-go on eligible plans); API-key sessions billed at standard API rates, not the ChatGPT allowance.",
+        "quote": "Your ChatGPT plan includes a usage allowance. ... API-key sessions use separate API pricing, not your ChatGPT allowance.",
         "source": "https://learn.chatgpt.com/docs/pricing"
       },
       "providers_short": "OpenAI; others via config",
@@ -483,155 +483,149 @@
         "Default approval policy for codex exec (e.g. whether it is 'never') is not stated on the non-interactive page.",
         "No documented env vars for disabling telemetry/update checks; only config.toml keys found.",
         "Exact per-plan usage limits not captured.",
-        "GitHub latest release tag not confirmed (README release section empty in fetch); npm shows 0.163.0.",
+        "GitHub latest release tag not confirmed (gh CLI unavailable in this pass); npm shows 0.177.4.",
         "OPENAI_API_KEY is not documented as being read directly by codex exec; documented path is CODEX_API_KEY or codex login --with-api-key."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`CODEX_API_KEY`, or `codex login --device-auth` for ChatGPT plans"
     },
     {
       "id": "cursor-cli",
-      "name": "Cursor CLI",
-      "vendor": "Cursor (Anysphere)",
-      "binary": "agent",
-      "summary": "Cursor's coding agent in the terminal (command: `agent`).",
-      "homepage": "https://cursor.com/cli",
-      "docs": "https://cursor.com/docs/cli/overview",
+      "name": "Grok Build CLI (formerly Cursor CLI)",
+      "vendor": "SpaceX (Grok Build, formerly Cursor / Anysphere)",
+      "binary": "grok",
+      "summary": "Grok Build's coding agent in the terminal (command: `grok`), which replaced the Cursor CLI (`agent`).",
+      "homepage": "https://grok.com/product/build",
+      "docs": "https://docs.grok.com/build/overview",
       "repo": null,
       "license": {
         "value": "Proprietary",
         "open_source": false,
         "quote": null,
-        "source": "https://cursor.com/docs/cli/overview"
+        "source": "https://docs.grok.com/build/overview"
       },
-      "latest_version_checked": "2026.10.08",
+      "latest_version_checked": "2.0.21 (Grok Build unified feed, x.ai/cli/unified/latest); legacy Cursor CLI 2026.12.14-b001b4d (cursor.com/install)",
       "install": [
         {
           "label": "Install script",
-          "command": "curl https://cursor.com/install -fsS | bash",
+          "command": "curl -fsSL https://x.ai/cli/unified/install.sh | bash",
           "requirements": null,
-          "quote": "Install Cursor CLI with a single command:",
-          "source": "https://cursor.com/docs/cli/installation"
+          "quote": "Run the command for your system. It downloads the latest stable release and adds `grok` to your `PATH`:",
+          "source": "https://docs.grok.com/build/overview"
         }
       ],
       "headless_doc": {
-        "value": "agent -p \"<task>\"",
-        "detail": "agent -p --force --output-format text \"<prompt>\"",
-        "notes": "Print mode prints the final response. Default output format is text. On failure the process exits non-zero and writes an error to stderr. Print mode is also inferred when stdout is not a TTY or stdin is piped.",
-        "quote": "Use print mode (`-p, --print`) for non-interactive scripting and automation.",
-        "source": "https://cursor.com/docs/cli/headless"
+        "value": "grok -p \"<task>\"",
+        "detail": "grok -p \"<prompt>\" --always-approve --output-format plain",
+        "notes": "`-p, --single` sends one prompt, prints the response to stdout and exits. Default output format is plain; `json` gives one JSON object at the end, `streaming-json` NDJSON events. Exit-code behaviour not documented. Legacy Cursor flags (-p/--print, --force, --yolo, --trust, --output-format text) are still accepted by grok 2.0.21 as hidden aliases (parse-checked with --help), but only -f and a --trust hint are mentioned (changelog).",
+        "quote": "Use headless mode for scripts, bots, or other machine-friendly tasks.",
+        "source": "https://docs.grok.com/build/cli/headless-scripting"
       },
       "auto_approve": {
-        "value": "`--force` (alias `--yolo`) plus `--trust` in headless mode; or allow/deny rules in `cli-config.json`",
-        "detail": "-f/--force (alias --yolo); --trust to trust the workspace without prompting in headless mode; --approve-mcps for MCP servers. Safer: permissions.allow/deny in ~/.cursor/cli-config.json or <project>/.cursor/cli.json, approvalMode (allowlist | auto-review | unrestricted), --sandbox enabled",
-        "notes": "Headless docs say that without --force changes are only proposed, not applied. The 'Using' page says 'Cursor has full write access in non-interactive mode'. The two pages conflict.",
-        "quote": "Combine `--print` with `--force` (or `--yolo`) to modify files in scripts:",
-        "source": "https://cursor.com/docs/cli/headless"
+        "value": "`--always-approve` (alias `--yolo`); or allow/deny rules in `~/.grok/config.toml`",
+        "detail": "--always-approve (alias --yolo); --permission-mode default|acceptEdits|auto|dontAsk|bypassPermissions|plan; --allow/--deny rules; [permission] rules in ~/.grok/config.toml; [ui] permission_mode = auto|ask|always-approve. deny rules and PreToolUse hooks still apply under always-approve.",
+        "notes": "The Cursor-docs conflict about print mode without --force no longer applies: the Grok docs page that described it is gone. Workspace trust in headless mode is not documented (grok accepts a hidden --trust flag).",
+        "quote": "`--always-approve` | Auto-approve all tool executions (alias `--yolo`)",
+        "source": "https://docs.grok.com/build/cli/reference"
       },
       "json_output": {
-        "value": "`--output-format json` or `stream-json`",
-        "detail": "--output-format json | stream-json (requires --print); --stream-partial-output for text deltas",
-        "quote": "Output format (only works with `--print`): `text`, `json`, or `stream-json` (default: `text`)",
-        "source": "https://cursor.com/docs/cli/reference/parameters"
+        "value": "`--output-format json` or `streaming-json`",
+        "detail": "--output-format plain | json | streaming-json (CLI help also lists streaming-messages-json and stream-json); --include-partial-messages for deltas",
+        "quote": "`--output-format <FMT>` | Choose `plain`, `json`, or `streaming-json`",
+        "source": "https://docs.grok.com/build/cli/headless-scripting"
       },
       "resume": {
-        "value": "`--resume [chatId]`, `--continue`",
-        "detail": "--resume [chatId], --continue, `agent resume`, `agent ls`",
-        "quote": "Continue from an existing thread with `--resume [thread id]` to load prior context.",
-        "source": "https://cursor.com/docs/cli/using"
+        "value": "`-r, --resume [id]`, `-c, --continue`",
+        "detail": "-r/--resume [ID or title] (most recent if omitted; --resume=-N), -c/--continue (current directory), --fork-session, `grok sessions list`",
+        "quote": "`-r, --resume [<ID>]` | Resume a session by ID, or the most recent if omitted",
+        "source": "https://docs.grok.com/build/cli/reference"
       },
       "model_flag": {
-        "value": "`--model <model>` (`agent models` lists them)",
-        "detail": "--model <model> (list with --list-models or `agent models`)",
-        "quote": "agent -p \"Your prompt here\" --model gpt-5",
-        "source": "https://cursor.com/docs/cli/github-actions"
+        "value": "`-m, --model <model>` (`grok models` lists them)",
+        "detail": "-m/--model <MODEL>; list with `grok models`; --effort for reasoning effort",
+        "quote": "`-m, --model <MODEL>` | Model ID to use",
+        "source": "https://docs.grok.com/build/cli/reference"
       },
       "providers": {
-        "value": "Models available on your Cursor account (Anthropic, OpenAI and others, or `auto`); bring-your-own AWS Bedrock",
-        "detail": "Models available on the user's Cursor account (e.g. gpt-5, sonnet-4-thinking, auto); BYOK AWS Bedrock via `agent bedrock`",
-        "quote": "you can now pick Claude Opus 5.5 and Sonnet 5.5 from the bring-your-own-key model list.",
-        "source": "https://cursor.com/docs/cli/changelog"
+        "value": "Grok models plus third-party and open-weight models (Anthropic, Google, OpenAI) depending on your plan; bring-your-own AWS Bedrock",
+        "detail": "Grok models and, depending on plan, third-party/open-weight models in /model; custom endpoints via GROK_MODELS_BASE_URL; `grok bedrock` for your own AWS account",
+        "quote": "Use third-party and open-weight models alongside Grok in /model , including models from Anthropic, Google, and OpenAI depending on your plan",
+        "source": "https://grok.com/product/build/changelog"
       },
       "instructions_file": {
-        "value": "`.cursor/rules`, `AGENTS.md`, `CLAUDE.md`",
-        "detail": ".cursor/rules (.mdc), AGENTS.md, CLAUDE.md at project root",
-        "quote": "The CLI also reads `AGENTS.md` and `CLAUDE.md` at the project root (if\npresent) and applies them as rules alongside `.cursor/rules`.",
-        "source": "https://cursor.com/docs/cli/using"
+        "value": "`AGENTS.md`, `CLAUDE.md`, `.grok/rules/*.md`",
+        "detail": "AGENTS.md / AGENT.md / CLAUDE.md / CLAUDE.local.md in every directory from repo root to cwd, ~/.grok/ global rules, .grok/rules/*.md; .cursor/rules/ and .claude/rules/ plain *.md only (docs say .mdc not loaded; changelog 2.0.13 says .mdc loads by frontmatter - conflict)",
+        "quote": "Within each directory, Grok reads any of `AGENTS.md`, `Agents.md`, `AGENT.md`, `CLAUDE.md`, `Claude.md`, and `CLAUDE.local.md`, plus every `*.md` file in a `.grok/rules/` directory.",
+        "source": "https://docs.grok.com/build/features/project-rules"
       },
       "config_dir": {
-        "value": "`~/.cursor/cli-config.json`; project `.cursor/cli.json`",
-        "detail": "~/.cursor/cli-config.json (global), <project>/.cursor/cli.json (project, permissions only); override with CURSOR_CONFIG_DIR or $XDG_CONFIG_HOME/cursor/cli-config.json. Credential storage location not documented.",
-        "quote": "**`CURSOR_CONFIG_DIR`**: custom directory path",
-        "source": "https://cursor.com/docs/cli/reference/configuration"
+        "value": "`~/.grok/config.toml`; project `.grok/config.toml`",
+        "detail": "~/.grok (override with GROK_HOME) holds config, auth, sessions, skills, plugins and logs; managed layers /etc/grok/managed_config.toml, ~/.grok/requirements.toml, /etc/grok/requirements.toml; project .grok/config.toml",
+        "quote": "`GROK_HOME` | `~/.grok` | Home for config, auth, sessions, skills, plugins, and logs.",
+        "source": "https://docs.grok.com/build/settings/reference"
       },
       "sandbox": {
-        "value": "Yes on Linux: Landlock + seccomp (kernel 6.2+); falls back to asking",
-        "detail": "Yes, for shell commands. Linux uses Landlock and seccomp and needs kernel 6.2+ with Landlock v3 and unprivileged user namespaces. Otherwise it falls back to asking for approval. Use `--sandbox enabled|disabled` or `agent sandbox enable`.",
-        "quote": "Cursor uses Landlock and seccomp. Landlock applies filesystem restrictions. Seccomp blocks unsafe syscalls.",
-        "source": "https://cursor.com/docs/agent/security/run-modes"
+        "value": "Optional, off by default: Landlock on Linux, Seatbelt on macOS",
+        "detail": "`--sandbox off|workspace|devbox|read-only|strict` (or custom profiles in ~/.grok/sandbox.toml), GROK_SANDBOX env, [sandbox] profile in config. Child-network blocking enforced on Linux only.",
+        "quote": "The sandbox limits what the agent process and its children can read, write, and reach on the network (Landlock on Linux, Seatbelt on macOS). Off by default.",
+        "source": "https://docs.grok.com/build/features/sandbox"
       },
       "mcp": {
-        "value": "Yes: shares the editor's `mcp.json`; `agent mcp ...`",
-        "detail": "yes; uses same mcp.json as the editor (project -> global -> nested); manage with `agent mcp list|list-tools|login|enable|disable`; --approve-mcps to skip approval",
-        "quote": "**MCP in the CLI uses the same configuration as the editor**",
-        "source": "https://cursor.com/docs/cli/mcp"
+        "value": "Yes: `grok mcp add`, `[mcp_servers]` in `~/.grok/config.toml`; also reads `.cursor/mcp.json`",
+        "detail": "grok mcp list|add|remove|doctor; [mcp_servers.*] in ~/.grok/config.toml or project .grok/config.toml (--scope project); also loads ~/.claude.json, .cursor/mcp.json and .mcp.json; OAuth tokens in ~/.grok/mcp_credentials.json",
+        "quote": "Grok also loads MCP configurations from `~/.claude.json`, `.cursor/mcp.json`, and project `.mcp.json` files, merged below `config.toml` in priority.",
+        "source": "https://docs.grok.com/build/features/mcp-servers"
       },
       "pricing_note": {
-        "value": "Uses your Cursor account's plan; the CLI docs don't state which plans include it",
-        "source": "https://cursor.com/docs/cli/reference/authentication"
+        "value": "Uses your Grok Build (SpaceXSI) account plan credits, or an xAI API key; the CLI docs don't list plans",
+        "source": "https://docs.grok.com/build/overview"
       },
-      "providers_short": "Models on your Cursor plan",
+      "providers_short": "Grok and third-party models on your plan",
       "update_env": {
-        "value": "none documented",
-        "quote": "Cursor CLI will try to auto-update by default to ensure you always have the latest version.",
-        "source": "https://cursor.com/docs/cli/installation"
+        "value": "`GROK_DISABLE_AUTOUPDATER=1` or `--no-auto-update`",
+        "quote": "`GROK_DISABLE_AUTOUPDATER` | unset (updates allowed) | If set, suppress auto-updater for this process (CI/containers).",
+        "source": "https://docs.grok.com/build/settings/reference"
       },
       "auth": [
         {
           "method": "API key env var",
           "env": [
-            "CURSOR_API_KEY"
+            "XAI_API_KEY"
           ],
-          "how": "Generate a user API key at https://cursor.com/dashboard/api, then export CURSOR_API_KEY=... (or pass --api-key <key>).",
-          "quote": "For automation, scripts, or CI environments, use API key authentication:",
-          "source": "https://cursor.com/docs/cli/reference/authentication"
+          "how": "export XAI_API_KEY=xai-... (or model.api_key in ~/.grok/config.toml). Whether a Cursor user API key (CURSOR_API_KEY) still works is not documented (the string is present in the 2.0.21 binary).",
+          "quote": "For CI/CD and headless automation, set the `XAI_API_KEY` environment variable—no config file needed:",
+          "source": "https://docs.grok.com/build/enterprise"
         },
         {
-          "method": "login on headless",
-          "env": [
-            "NO_OPEN_BROWSER"
-          ],
-          "how": "Run `NO_OPEN_BROWSER=1 agent login`, open the printed URL in a browser on any machine and complete the login. Check with `agent status`.",
-          "quote": "Set `NO_OPEN_BROWSER=1` to print the login URL without opening a browser.",
-          "source": "https://cursor.com/docs/cli/reference/authentication"
+          "method": "device-code login on headless",
+          "env": [],
+          "how": "Run `grok login --device-auth`, open the printed URL on any machine with a browser and enter the code.",
+          "quote": "Grok prints a URL and a short user code. Complete login on any device with a browser.",
+          "source": "https://docs.grok.com/build/enterprise"
         }
       ],
       "run": {
-        "version": "agent --version",
-        "headless": "agent -p \"<task>\"",
-        "unattended": "agent -p --force --trust --output-format text \"Fix the failing tests\"",
+        "version": "grok --version",
+        "headless": "grok -p \"<task>\"",
+        "unattended": "grok -p \"Fix the failing tests\" --always-approve --output-format plain",
         "explain": [
           [
             "-p",
-            "Print mode: run without the interactive UI and print the final response"
+            "Single-turn headless prompt: print the response and exit"
           ],
           [
-            "--force",
-            "Apply file changes and run commands without asking (alias `--yolo`)"
+            "--always-approve",
+            "Auto-approve tool calls (deny rules still apply; alias `--yolo`)"
           ],
           [
-            "--trust",
-            "Trust the workspace without the interactive trust prompt"
-          ],
-          [
-            "--output-format text",
-            "Plain text output. Use `json` for one JSON result"
+            "--output-format plain",
+            "Plain text output. Use `json` for one JSON object at the end"
           ]
         ]
       },
       "container": {
-        "install": "curl https://cursor.com/install -fsS | bash",
-        "run": "agent -p --force --trust --output-format text \"$prompt\""
+        "install": "curl -fsSL https://x.ai/cli/unified/install.sh | bash",
+        "run": "grok --no-auto-update -p \"$prompt\" --always-approve --output-format plain"
       },
       "northflank": {
         "native": true,
@@ -642,51 +636,40 @@
       },
       "gotchas": [
         {
-          "text": "The install script puts the binary in ~/.local/bin, which you must add to PATH",
-          "source": "https://cursor.com/docs/cli/installation"
+          "text": "Cursor CLI is now Grok Build: the binary is `grok`; the installer also links `agent` (and `cursor-agent` if free) to it. Existing Cursor CLI installs switch with `cursor-agent update --channel grok`",
+          "source": "https://docs.grok.com/build/whats-new"
         },
         {
-          "text": "Auto-updates by default. The CLI pages document no switch to turn this off",
-          "source": "https://cursor.com/docs/cli/installation"
+          "text": "The installer puts links in ~/.local/bin, which you must add to PATH. Linux needs glibc 2.28+; Alpine/musl isn't supported",
+          "source": "https://docs.grok.com/build/overview"
         },
         {
-          "text": "Use --trust to skip the workspace-trust prompt in headless mode",
-          "source": "https://cursor.com/docs/cli/reference/parameters"
+          "text": "Auto-updates by default; pass --no-auto-update or set GROK_DISABLE_AUTOUPDATER in CI/containers",
+          "source": "https://docs.grok.com/build/cli/headless-scripting"
         },
         {
-          "text": "Linux sandbox needs kernel 6.2+ with Landlock v3 and unprivileged user namespaces. The standalone CLI does not ship the AppArmor profile, so you may need the cursor-sandbox-apparmor package",
-          "source": "https://cursor.com/docs/agent/security/run-modes"
+          "text": "The sandbox is off by default; child-network blocking is enforced on Linux only",
+          "source": "https://docs.grok.com/build/features/sandbox"
         },
         {
-          "text": "Behind a firewall, allowlist *.cursor.sh and *.cursorapi.com. HTTP_PROXY/HTTPS_PROXY and NODE_USE_ENV_PROXY=1 are supported, and network.useHttp1ForAgent helps with proxies that can't do HTTP/2",
-          "source": "https://cursor.com/help/integrations/cli"
+          "text": "Behind a firewall, allow cli-chat-proxy.grok.com and auth.x.ai (plus x.ai or storage.googleapis.com for install/update); HTTPS_PROXY/HTTP_PROXY/NO_PROXY are honoured",
+          "source": "https://docs.grok.com/build/enterprise"
         },
         {
-          "text": "With --output-format json, a failed run exits non-zero and emits no JSON object, only stderr",
-          "source": "https://cursor.com/docs/cli/reference/output-format"
-        },
-        {
-          "text": "Agent commits and PRs get a 'Made with Cursor' trailer/footer by default (attribution.* in cli-config.json)",
-          "source": "https://cursor.com/docs/cli/reference/configuration"
-        },
-        {
-          "text": "The binary is `agent`; the install script also creates a legacy `cursor-agent` symlink, both in `~/.local/bin` (checked in the script on 2026-10-16)",
-          "source": "https://cursor.com/install"
-        },
-        {
-          "text": "Always pass `--force` in headless runs: Cursor's docs disagree on whether print mode applies edits without it",
-          "source": "https://cursor.com/docs/cli/headless"
+          "text": "Project rules: .cursor/rules/*.mdc are not loaded according to the AGENTS.md page (copy to .grok/rules/*.md or AGENTS.md); the 2.0.13 changelog says they load by frontmatter",
+          "source": "https://docs.grok.com/build/features/project-rules"
         }
       ],
       "open_questions": [
-        "The CLI docs don't say which Cursor plan the CLI or a user API key needs, or how CLI usage is billed.",
-        "The docs contradict each other on print mode without --force. headless.md says changes are 'only proposed, not applied'. using.md says 'Cursor has full write access in non-interactive mode'.",
-        "No documented env var or flag to disable auto-update or telemetry.",
-        "Where credentials from `agent login` are stored on disk is not documented.",
+        "Whether a Cursor user API key (CURSOR_API_KEY) still authenticates the Grok Build CLI is not documented; docs name XAI_API_KEY only.",
+        "Whether headless runs need workspace trust (legacy --trust) is not documented; grok 2.0.21 still accepts --trust as a hidden flag.",
+        "Exit codes of `grok -p` on failure are not documented.",
+        "How long the legacy Cursor CLI (cursor.com/install, 2026.12.14) stays supported is not stated.",
+        "Which plans include the CLI and how usage is billed is not stated on the CLI docs (overview only mentions credit usage).",
         "No official license statement found."
       ],
-      "last_verified": "2026-10-19",
-      "auth_summary": "`CURSOR_API_KEY`"
+      "last_verified": "2026-12-15",
+      "auth_summary": "`XAI_API_KEY`"
     },
     {
       "id": "opencode",
@@ -695,7 +678,7 @@
       "binary": "opencode",
       "summary": "Open-source terminal coding agent that works with 75+ model providers.",
       "homepage": "https://opencode.ai",
-      "docs": "https://opencode.ai/docs/",
+      "docs": "https://opencode.ai/v1/docs/",
       "repo": "https://github.com/anomalyco/opencode",
       "license": {
         "value": "MIT",
@@ -703,21 +686,21 @@
         "quote": "MIT License",
         "source": "https://github.com/anomalyco/opencode/blob/dev/LICENSE"
       },
-      "latest_version_checked": "1.19.3 (OpenCode 1, npm opencode-ai and GitHub releases); 2.0.31 (OpenCode 2, npm @opencode/cli)",
+      "latest_version_checked": "1.19.6 (OpenCode 1, npm opencode-ai); 2.5.1 (OpenCode 2, npm @opencode/cli and GitHub releases)",
       "install": [
         {
           "label": "Install script",
           "command": "curl -fsSL https://opencode.ai/install | bash",
           "requirements": null,
           "quote": "The easiest way to install OpenCode 1 is through the install script.",
-          "source": "https://opencode.ai/docs/"
+          "source": "https://opencode.ai/v1/docs/"
         },
         {
           "label": "npm",
           "command": "npm install -g opencode-ai",
           "requirements": null,
           "quote": "npm install -g opencode-ai",
-          "source": "https://opencode.ai/docs/"
+          "source": "https://opencode.ai/v1/docs/"
         }
       ],
       "headless_doc": {
@@ -725,81 +708,81 @@
         "detail": "opencode run \"<prompt>\"",
         "notes": "Non-interactive mode; prints formatted output by default (--format json for raw JSON events). Can attach to a running server with --attach http://host:4096 to avoid MCP cold boot. Exit-code behaviour not documented. Same `opencode run` command exists in OpenCode 2.",
         "quote": "Run opencode in non-interactive mode by passing a prompt directly.",
-        "source": "https://opencode.ai/docs/cli/"
+        "source": "https://opencode.ai/v1/docs/cli/"
       },
       "auto_approve": {
         "value": "`opencode run --auto`, or `\"permission\": \"allow\"` in `opencode.json`. Most actions are allowed by default",
         "detail": "opencode run --auto \"<prompt>\"  (or set \"permission\": \"allow\" in opencode.json, or OPENCODE_PERMISSION env with inline JSON)",
         "notes": "Defaults are already permissive: most permissions default to allow; doom_loop and external_directory default to ask; .env reads denied. --auto approves anything not explicitly denied; explicit deny rules still apply. OpenCode 2 uses an ordered `permissions` array instead of the V1 `permission` map, and allows external_directory by default.",
         "quote": "Start OpenCode with --auto to automatically approve permission requests that are not explicitly denied.",
-        "source": "https://opencode.ai/docs/permissions/"
+        "source": "https://opencode.ai/v1/docs/permissions/"
       },
       "json_output": {
         "value": "`--format json`",
         "detail": "--format json",
-        "quote": "--formatFormat: default (formatted) or json (raw JSON events)",
-        "source": "https://opencode.ai/docs/cli/"
+        "quote": "--format Format: default (formatted) or json (raw JSON events)",
+        "source": "https://opencode.ai/v1/docs/cli/"
       },
       "resume": {
         "value": "`-c, --continue` / `-s, --session <id>`",
         "detail": "-c / --continue (last session) or -s / --session <id>; optional --fork",
-        "quote": "--continue-cContinue the last session",
-        "source": "https://opencode.ai/docs/cli/"
+        "quote": "--continue -c Continue the last session",
+        "source": "https://opencode.ai/v1/docs/cli/"
       },
       "model_flag": {
         "value": "`-m provider/model`",
         "detail": "-m / --model provider/model (plus --variant for reasoning effort)",
-        "quote": "--model-mModel to use in the form of provider/model",
-        "source": "https://opencode.ai/docs/cli/"
+        "quote": "--model -m Model to use in the form of provider/model",
+        "source": "https://opencode.ai/v1/docs/cli/"
       },
       "providers": {
         "value": "75+ providers (Anthropic, OpenAI, Bedrock, Vertex, Azure, OpenRouter, GitHub Copilot, local models and more)",
         "detail": "75+ providers via AI SDK and Models.dev (Anthropic, OpenAI, Bedrock, Vertex, Azure, OpenRouter, Copilot, GitLab Duo, local models, OpenCode Zen/Go, etc.)",
         "quote": "OpenCode uses the AI SDK and Models.dev to support 75+ LLM providers and it supports running local models.",
-        "source": "https://opencode.ai/docs/providers/"
+        "source": "https://opencode.ai/v1/docs/providers/"
       },
       "instructions_file": {
         "value": "`AGENTS.md` (falls back to `CLAUDE.md` in OpenCode 1)",
         "detail": "AGENTS.md (project, traversing up) and ~/.config/opencode/AGENTS.md; falls back to CLAUDE.md / ~/.claude/CLAUDE.md in V1; extra files via \"instructions\" in opencode.json. V2 only discovers AGENTS.md.",
-        "quote": "You can provide custom instructions to opencode by creating an AGENTS.md file.",
-        "source": "https://opencode.ai/docs/rules/"
+        "quote": "You can provide custom instructions to opencode by creating an `AGENTS.md` file.",
+        "source": "https://raw.githubusercontent.com/anomalyco/opencode/v1/packages/web/src/content/docs/rules.mdx"
       },
       "config_dir": {
         "value": "`~/.config/opencode/opencode.json`; keys in `~/.local/share/opencode/auth.json`",
         "detail": "~/.config/opencode/opencode.json(c) (global), <project>/opencode.json(c), <project>/.opencode/; credentials in ~/.local/share/opencode/auth.json (V1) or ~/.local/share/opencode/opencode.db (V2). Override with OPENCODE_CONFIG / OPENCODE_CONFIG_DIR / OPENCODE_CONFIG_CONTENT.",
         "quote": "When you add a provider’s API keys with the /connect command, they are stored\nin ~/.local/share/opencode/auth.json.",
-        "source": "https://opencode.ai/docs/providers/"
+        "source": "https://opencode.ai/v1/docs/providers/"
       },
       "sandbox": {
         "value": "None; permission rules only",
         "detail": "None documented; relies on permission rules (allow/ask/deny)",
         "quote": "OpenCode uses the permission config to decide whether a given action should run automatically, prompt you, or be blocked.",
-        "source": "https://opencode.ai/docs/permissions/"
+        "source": "https://opencode.ai/v1/docs/permissions/"
       },
       "mcp": {
         "value": "Yes: `mcp` in `opencode.json`, `opencode mcp add`",
         "detail": "Yes: local and remote servers under \"mcp\" in opencode.json; `opencode mcp add|list|auth`",
         "quote": "OpenCode supports both local and remote servers.",
-        "source": "https://opencode.ai/docs/mcp-servers/"
+        "source": "https://opencode.ai/v1/docs/mcp-servers/"
       },
       "pricing_note": {
-        "value": "Free (MIT); you pay your model provider. Optional OpenCode Zen and Go plans",
-        "detail": "Free and MIT open source; you pay your model provider. Optional paid OpenCode Zen (curated pay-as-you-go models) and OpenCode Go ($10/month subscription to open models).",
-        "quote": "You can also try OpenCode Go a $10/month subscription\nplan that grants you access to the best open source models.",
-        "source": "https://opencode.ai/v2/docs/"
+        "value": "Free (MIT); you pay your model provider. Optional OpenCode Console and Go plans",
+        "detail": "Free and MIT open source; you pay your model provider. Optional OpenCode Console (pay-as-you-go inference, provider gateway, team workspaces) and OpenCode Go / Go Plus / Go Teams ($10, $40 and $20/member per month for open-source model access). Zen is no longer named in the V2 docs.",
+        "quote": "OpenCode Go, Go Plus, and Go Teams ... $10, $40, and $20/member monthly subscriptions for open source model access",
+        "source": "https://opencode.ai/docs/console/"
       },
       "providers_short": "75+ providers, local models",
       "server_mode": {
         "value": "`opencode serve` (HTTP API with OpenAPI spec), `opencode run --attach <url>`",
         "detail": "opencode serve [--port 4096] [--hostname 127.0.0.1] (HTTP + OpenAPI 3.1, protect with OPENCODE_SERVER_PASSWORD); opencode web; opencode acp (stdio); opencode attach <url>. V2 adds a shared background service and `opencode pair` web UI.",
-        "quote": "The opencode serve command runs a headless HTTP server that exposes an OpenAPI endpoint that an opencode client can use.",
-        "source": "https://opencode.ai/docs/server/"
+        "quote": "The `opencode serve` command runs a headless HTTP server that exposes an OpenAPI endpoint that an opencode client can use.",
+        "source": "https://raw.githubusercontent.com/anomalyco/opencode/v1/packages/web/src/content/docs/server.mdx"
       },
       "update_env": {
         "value": "`OPENCODE_DISABLE_AUTOUPDATE=1`",
         "detail": "OPENCODE_DISABLE_AUTOUPDATE=1 or \"autoupdate\": false in config; OPENCODE_DISABLE_MODELS_FETCH, OPENCODE_DISABLE_LSP_DOWNLOAD also useful offline. No telemetry env var documented.",
-        "quote": "OPENCODE_DISABLE_AUTOUPDATEbooleanDisable automatic update checks",
-        "source": "https://opencode.ai/docs/cli/"
+        "quote": "OPENCODE_DISABLE_AUTOUPDATE boolean Disable automatic update checks",
+        "source": "https://opencode.ai/v1/docs/cli/"
       },
       "auth": [
         {
@@ -814,21 +797,21 @@
           ],
           "how": "Export the provider's key in the environment (or a project .env) before running opencode; OpenCode picks it up at startup. Config can also reference keys with {env:VAR}.",
           "quote": "When OpenCode starts up it loads the providers from the credentials file. And if there are any keys defined in your environments or a .env file in your project.",
-          "source": "https://opencode.ai/docs/cli/"
+          "source": "https://opencode.ai/v1/docs/cli/"
         },
         {
           "method": "opencode auth login (API key stored in file)",
           "env": [],
           "how": "Run `opencode auth login` (optionally --provider <id> --method <label>) in an SSH terminal and paste the key; stored in ~/.local/share/opencode/auth.json. Copy that file into the container/VM to reuse.",
           "quote": "This is stored in ~/.local/share/opencode/auth.json.",
-          "source": "https://opencode.ai/docs/cli/"
+          "source": "https://opencode.ai/v1/docs/cli/"
         },
         {
           "method": "subscription login (GitHub Copilot device code)",
           "env": [],
           "how": "/connect -> GitHub Copilot, then open github.com/login/device on any machine and enter the code. ChatGPT Plus/Pro and Claude Pro/Max options in V1 docs open a browser; headless behaviour not documented.",
           "quote": "Navigate to github.com/login/device and enter the code.",
-          "source": "https://opencode.ai/docs/providers/"
+          "source": "https://opencode.ai/v1/docs/providers/"
         },
         {
           "method": "OpenCode 2: env var must be on the server process",
@@ -837,7 +820,7 @@
           ],
           "how": "V2 runs a shared background server; use `ANTHROPIC_API_KEY=... opencode --standalone` or `opencode service set env ANTHROPIC_API_KEY ...`. V2 credentials live in SQLite (~/.local/share/opencode/opencode.db).",
           "quote": "Set a provider’s supported environment variable on the server process that runs model requests.",
-          "source": "https://opencode.ai/v2/docs/cli/providers/"
+          "source": "https://opencode.ai/docs/cli/providers/"
         }
       ],
       "run": {
@@ -872,47 +855,47 @@
       },
       "gotchas": [
         {
-          "text": "Two major versions are live: OpenCode 1 (opencode.ai/docs, npm opencode-ai, GitHub releases v1.19.x) and OpenCode 2 (opencode.ai/v2/docs, npm @opencode/cli 2.0.x). Both install the `opencode` command and cannot be installed side by side",
-          "source": "https://opencode.ai/docs/"
+          "text": "Two major versions are live: OpenCode 1 (opencode.ai/v1/docs, npm opencode-ai 1.19.x, installer opencode.ai/install) and OpenCode 2 (opencode.ai/docs, npm @opencode/cli 2.5.x, installer opencode.ai/v2/install, GitHub releases). Both install the `opencode` command and cannot be installed side by side",
+          "source": "https://opencode.ai/v1/docs/"
         },
         {
           "text": "serve defaults to hostname 127.0.0.1 port 4096; set --hostname 0.0.0.0 to expose it and set OPENCODE_SERVER_PASSWORD for basic auth",
-          "source": "https://opencode.ai/docs/server/"
+          "source": "https://raw.githubusercontent.com/anomalyco/opencode/v1/packages/web/src/content/docs/server.mdx"
         },
         {
           "text": "OpenCode auto-downloads updates at startup unless autoupdate is false / OPENCODE_DISABLE_AUTOUPDATE is set; pin versions in images",
-          "source": "https://opencode.ai/docs/config/"
+          "source": "https://opencode.ai/v1/docs/config/"
         },
         {
           "text": "V2: the CLI starts/uses one shared background server per user; env vars like ANTHROPIC_API_KEY must be set on that server (opencode service set env) or use --standalone",
-          "source": "https://opencode.ai/v2/docs/cli/providers/"
+          "source": "https://opencode.ai/docs/cli/providers/"
         },
         {
           "text": "V2: API-key entry and paste-code OAuth in `opencode auth login` require an interactive terminal",
-          "source": "https://opencode.ai/v2/docs/cli/providers/"
+          "source": "https://opencode.ai/docs/cli/providers/"
         },
         {
           "text": "Docs state Anthropic prohibits using Claude Pro/Max via third-party plugins; bundled plugins were removed as of 1.3.0, so use an Anthropic API key",
-          "source": "https://opencode.ai/docs/providers/"
+          "source": "https://opencode.ai/v1/docs/providers/"
         },
         {
-          "text": "Official Docker image: ghcr.io/anomalyco/opencode",
+          "text": "Official Docker images use versioned tags, e.g. ghcr.io/anomalyco/opencode:2.0.0",
           "source": "https://opencode.ai/docs/"
         },
         {
           "text": "Pass `--auto` in unattended runs, so an action that would normally ask for permission doesn't stall the run",
-          "source": "https://opencode.ai/docs/permissions/"
+          "source": "https://opencode.ai/v1/docs/permissions/"
         }
       ],
       "open_questions": [
-        "Which major version the guide should target: README on the dev branch installs @opencode/cli (V2), but opencode.ai/docs and GitHub releases are still V1 (1.19.3).",
-        "V2 CLI docs do not list `opencode run` flags (--auto, --format json, -m, -c); assumed unchanged from V1 per the migration guide's compatibility statement, but not explicitly documented for V2.",
+        "Which major version the guide should target: opencode.ai/docs, GitHub releases (v2.5.1) and npm @opencode/cli are now V2; V1 (1.19.6) is still published as opencode-ai with docs at opencode.ai/v1/docs.",
+        "V2 `opencode run --help` (2.5.1) lists --auto, --format json, -m and -c, but the V2 CLI docs don't document these flags.",
         "Exit codes of `opencode run` on failure are not documented.",
         "Behaviour of `opencode run` when a permission resolves to \"ask\" without --auto (block, fail, or auto-reject) is not documented.",
         "Whether ChatGPT Plus/Pro login works on a headless server (device code vs browser) in V1 is not documented; V2 TUI mentions 'Codex device code (legacy)'.",
         "No telemetry opt-out documented."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "Provider key, e.g. `ANTHROPIC_API_KEY`"
     },
     {
@@ -930,7 +913,7 @@
         "quote": "## License\n\nMIT",
         "source": "https://github.com/earendil-works/pi"
       },
-      "latest_version_checked": "1.3.0",
+      "latest_version_checked": "1.10.0",
       "install": [
         {
           "label": "Install script",
@@ -969,9 +952,9 @@
       },
       "resume": {
         "value": "`-c, --continue` / `--session <id>`",
-        "detail": "-c / --continue (most recent session for the project); -r / --resume (selector); --session <path|id>; --session-id <id>; --no-session for ephemeral",
-        "quote": "`-c`, `--continue`<br>\n  Continues the most recent session for the current project.",
-        "source": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/cli.md"
+        "detail": "-c / --continue (most recent session for the current directory); -r / --resume (selector); --session <path|id>; --session-id <id>; --no-session for ephemeral",
+        "quote": "- `-c`, `--continue`<br>\n  Continues the most recent session for the current directory.",
+        "source": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/cli.md"
       },
       "model_flag": {
         "value": "`--model provider/id`",
@@ -1007,7 +990,7 @@
         "value": "Yes: `pi mcp add`, `~/.pi/agent/mcp.json`",
         "detail": "Yes, built-in (builtin:mcp extension). Stdio and streamable HTTP. Configure with `pi mcp add ...` or ~/.pi/agent/mcp.json / .pi/mcp.json (project file only read when trusted). Disable with --no-mcp.",
         "quote": "Pi connects to [Model Context Protocol](https://modelcontextprotocol.io) servers over stdio or streamable HTTP and makes their tools and resources available to the model.",
-        "source": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md"
+        "source": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/mcp.md"
       },
       "pricing_note": {
         "value": "Free (MIT); you pay your model provider",
@@ -1023,10 +1006,10 @@
         "source": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/rpc.md"
       },
       "update_env": {
-        "value": "`PI_SKIP_VERSION_CHECK=1`, `PI_TELEMETRY=0`",
-        "detail": "PI_SKIP_VERSION_CHECK=1 (no version check), PI_TELEMETRY=0 (install/update telemetry), PI_OFFLINE=1 or --offline (no automatic network activity incl. model catalog refresh)",
-        "quote": "| `PI_SKIP_VERSION_CHECK` | Disable the `pi.dev` latest-version request |",
-        "source": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/environment-variables.md"
+        "value": "`PI_OFFLINE=1` (or `PI_SKIP_VERSION_CHECK=1`)",
+        "detail": "PI_OFFLINE=1 or --offline (no automatic startup requests to pi.dev: version check and model catalog refresh); PI_SKIP_VERSION_CHECK=1 (only the interactive-start version check). PI_TELEMETRY was removed along with install/update telemetry.",
+        "quote": "| `PI_OFFLINE` | Disable automatic startup network requests to `pi.dev`, including both latest-version checks and model catalog refreshes |",
+        "source": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/environment-variables.md"
       },
       "auth": [
         {
@@ -1118,11 +1101,11 @@
         }
       ],
       "open_questions": [
-        "GitHub release tag is v1.3.0 (2026-10-15); npm @earendil-works/pi-coding-agent latest is also 1.3.0. The old @mariozechner package stops at 0.73.1.",
+        "GitHub release tag is v1.10.0; npm @earendil-works/pi-coding-agent latest is also 1.10.0 (checked 2026-12-15). The old @mariozechner package stops at 0.73.1.",
         "Exact exit codes of `pi -p` on model/tool failure are not documented in the pages reviewed.",
         "Whether the pi.dev install.sh script installs Node.js non-interactively in a minimal container was not verified."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "Provider key, e.g. `ANTHROPIC_API_KEY`, or `/login`"
     },
     {
@@ -1138,23 +1121,23 @@
         "value": "MIT",
         "open_source": true,
         "quote": "OMP is licensed under the [MIT License](LICENSE).",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/README.md"
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md"
       },
-      "latest_version_checked": "18.12.2 (npm @oh-my-pi/pi-coding-agent; GitHub release v18.12.2 published 2026-10-18)",
+      "latest_version_checked": "19.6.1 (npm @oh-my-pi/pi-coding-agent, checked 2026-12-15)",
       "install": [
         {
           "label": "Install script",
           "command": "curl -fsSL https://omp.sh/install | sh",
           "requirements": null,
-          "quote": "Without a usable bun (or with `--binary`), the install scripts fetch the prebuilt binary from `build.stencil.so` and check its SHA-256 before installing it.",
-          "source": "https://omp.sh/install"
+          "quote": "The install scripts fetch the prebuilt binary from `build.stencil.so` and check its SHA-256 before installing it",
+          "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md"
         },
         {
           "label": "bun",
           "command": "bun install -g @oh-my-pi/pi-coding-agent",
-          "requirements": "bun 1.3.14+",
-          "quote": "**Bun (recommended)**",
-          "source": "https://github.com/can1357/oh-my-pi/blob/main/README.md"
+          "requirements": "bun 1.4.4+",
+          "quote": "macOS · Linux · Windows · bun ≥ 1.4.4",
+          "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md"
         }
       ],
       "headless_doc": {
@@ -1185,9 +1168,9 @@
       },
       "model_flag": {
         "value": "`--model <id>` (e.g. `openai/gpt-5.2`, `opus`)",
-        "detail": "--model <id-or-role> (e.g. `--model opus`, `--model openai/gpt-5.2`, `--model @slow`); also --smol/--slow/--plan role overrides and --thinking <level>.",
-        "quote": "| `--model <id-or-role>` | Model or configured role to use (role: `slow` or `@slow`; fuzzy model match: `opus`, `gpt-5.2`, or `openai/gpt-5.2`). |",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md"
+        "detail": "--model <id-or-role> (e.g. `--model opus`, `--model openai/gpt-5.2`, `--model @slow`; with a provider prefix the id must be exact; optional :level/:speed suffixes such as opus:high:fast); also --smol/--slow/--plan role overrides, --preset and --thinking <level>.",
+        "quote": "| `--model <id-or-role>` | Model or configured role to use (role: `slow` or `@slow`; fuzzy model match: `opus`, `gpt-5.2`; with a provider the id must be exact: `openai/gpt-5.2`).",
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/cli-reference.md"
       },
       "providers": {
         "value": "60+ providers (Anthropic, OpenAI, Gemini, Vertex, xAI, DeepSeek, Mistral, Groq, Bedrock, Azure, OpenRouter, GitHub Copilot, Ollama and more) and custom OpenAI-compatible endpoints",
@@ -1196,10 +1179,10 @@
         "source": "https://github.com/can1357/oh-my-pi/blob/main/README.md"
       },
       "instructions_file": {
-        "value": "`AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Cursor/Copilot rules)",
-        "detail": "AGENTS.md (standalone, walked up to repo root), .omp/AGENTS.md (native, highest priority), ~/.omp/agent/AGENTS.md (user); also reads CLAUDE.md, GEMINI.md, Cursor/Cline/Copilot rule files; RULES.md for sticky rules.",
-        "quote": "You never have to ask the agent to go read `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or similar files",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/docs/context-files.md"
+        "value": "`AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`)",
+        "detail": "Standalone AGENTS.md and CLAUDE.md (walked up to repo root), .omp/AGENTS.md (native, nearest non-empty .omp/), ~/.omp/agent/AGENTS.md (user), .claude/CLAUDE.md, .agent(s)/AGENTS.md; other names only via contextFiles.extra; RULES.md for sticky rules.",
+        "quote": "You never have to ask the agent to go read `AGENTS.md`, `CLAUDE.md`, or similar files",
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md"
       },
       "config_dir": {
         "value": "`~/.omp/agent/` (`config.yml`, `models.yml`, `mcp.json`); project `.omp/`",
@@ -1215,15 +1198,15 @@
       },
       "mcp": {
         "value": "Yes: `.omp/mcp.json`; imports other agents' MCP configs",
-        "detail": "Yes. Project .omp/mcp.json, user ~/.omp/agent/mcp.json; also imports MCP configs from Claude Code, Codex, Gemini CLI, OpenCode, Cursor, VS Code, and root mcp.json/.mcp.json. OMP_MCP_REQUIRE_READY=1 makes print mode fail if servers are not ready.",
+        "detail": "Yes. Project .omp/mcp.json, user ~/.omp/agent/mcp.json; also translates project-level configs from Claude Code (.claude/), Codex (.codex/config.toml) and OpenCode, plus root mcp.json/.mcp.json; other tools' home-directory configs are never read. OMP_MCP_REQUIRE_READY=1 makes print mode fail if servers are not ready.",
         "quote": "- Project: `.omp/mcp.json`\n- User: `~/.omp/agent/mcp.json`",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md"
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/mcp-config.md"
       },
       "pricing_note": {
         "value": "Free (MIT); you pay your model provider",
         "detail": "Free, MIT-licensed open source; no paid omp plan found on official sources. You pay your chosen model provider (or use a subscription via OAuth login, or a local model).",
         "quote": "all TypeScript, all MIT, all on [GitHub](https://github.com/can1357/oh-my-pi).",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/README.md"
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md"
       },
       "providers_short": "60+ providers, local",
       "server_mode": {
@@ -1331,7 +1314,7 @@
           "source": "https://omp.sh/install"
         },
         {
-          "text": "If bun is present on the host the install script installs via bun instead of the standalone binary; pass `sh -s -- --binary` to force the binary",
+          "text": "The install script installs the prebuilt binary by default (bun is only used with `--source`, or with a bare `--ref`); `--binary` is now redundant but harmless",
           "source": "https://omp.sh/install"
         },
         {
@@ -1371,11 +1354,11 @@
         "Homepage teases 'omp², soon!' — no details on a future product or pricing."
       ],
       "auth_summary": "Provider key, e.g. `ANTHROPIC_API_KEY`, or `omp login <provider>`",
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "relationship": {
         "value": "Fork of Mario Zechner's Pi (badlogic/pi-mono), extended into a batteries-included coding agent. Not a GitHub-network fork (repo API reports fork:false) but self-described as a fork; LICENSE retains '© 2025 Mario Zechner'.",
-        "quote": "omp is a fork of [pi-mono](https://github.com/badlogic/pi-mono) by [Mario Zechner](https://github.com/mariozechner), extended with a batteries-included coding workflow.",
-        "source": "https://github.com/can1357/oh-my-pi/blob/main/README.md"
+        "quote": "omp is a fork of [Pi](https://github.com/badlogic/pi-mono) by [Mario Zechner](https://github.com/mariozechner), rewritten as a coding-first surface",
+        "source": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md"
       }
     },
     {
@@ -1393,7 +1376,7 @@
         "quote": null,
         "source": "https://cli.devin.ai/install.sh"
       },
-      "latest_version_checked": "3000.11.92 (stable, October 14, 2026); the install manifest at https://static.devin.ai/cli/current/manifest.json also reported \"version\":\"3000.11.92\" on 2026-10-19",
+      "latest_version_checked": "3000.17.20 (install manifest https://static.devin.ai/cli/current/manifest.json, checked 2026-12-15)",
       "install": [
         {
           "label": "Install script",
@@ -1467,8 +1450,8 @@
       },
       "pricing_note": {
         "value": "Devin Pro, Max or Teams plan (shared usage quota); Enterprise billed in ACUs",
-        "detail": "Requires a Devin account. Self-serve Pro ($20/mo), Max ($200/mo) and Teams ($80/mo minimum, $40/full seat) plans include Devin CLI in a shared daily/weekly usage quota (the Free plan's listing does not mention the CLI). Enterprise: Devin auth is billed in ACUs against the org's Devin allocation, and users need a role with the 'Use Devin CLI' permission. Legacy Windsurf Enterprise is billed in Windsurf credits.",
-        "quote": "A daily and weekly usage quota that covers Devin sessions, [Devin CLI](/cli), and [Devin Desktop](https://windsurf.com)",
+        "detail": "Requires a Devin account. Self-serve Pro ($20/mo), Max ($200/mo) and Teams (flat $80/mo, charged as prepaid on-demand credits shared by the team) plans include Devin CLI; Pro and Max in a shared daily/weekly usage quota (the Free plan's listing does not mention the CLI). Enterprise: Devin auth is billed in ACUs against the org's Devin allocation, and users need a role with the 'Use Devin CLI' permission. Legacy Windsurf Enterprise is billed in Windsurf credits.",
+        "quote": "A daily and weekly usage quota that covers Devin sessions, Devin CLI, and Devin Desktop",
         "source": "https://docs.devin.ai/admin/billing/self-serve"
       },
       "providers_short": "Models via your Devin plan",
@@ -1597,7 +1580,7 @@
         "cli.devin.ai/docs (older 'Devin for Terminal' page) reportedly says private preview for Enterprise customers; current docs.devin.ai self-serve docs include the CLI in Pro/Max/Teams. Treat docs.devin.ai as current."
       ],
       "auth_summary": "`devin auth login --force-manual-token-flow`, or a copied `credentials.toml`",
-      "last_verified": "2026-10-19"
+      "last_verified": "2026-12-15"
     },
     {
       "id": "aider",
@@ -1805,9 +1788,9 @@
         "value": "Proprietary",
         "open_source": false,
         "quote": "SEE LICENSE IN LICENSE.md",
-        "source": "https://www.npmjs.com/package/@sourcegraph/amp"
+        "source": "https://registry.npmjs.org/@sourcegraph/amp/latest"
       },
-      "latest_version_checked": "0.0.1792152053-g57ff9b (npm 'latest' dist-tag of @sourcegraph/amp)",
+      "latest_version_checked": "0.0.1797321638-gbd5d08 (npm 'latest' dist-tag of @sourcegraph/amp)",
       "install": [
         {
           "label": "Install script",
@@ -1844,9 +1827,10 @@
         "source": "https://ampcode.com/docs/threads"
       },
       "model_flag": {
-        "value": null,
-        "quote": "In the CLI, press <kbd>Ctrl+S</kbd> before your first message to turn the Dial.",
-        "source": "https://ampcode.com/docs/the-dial"
+        "value": "`--model provider/name` (plus `--effort`)",
+        "detail": "--model <provider/name> picks the model for a new thread (interactive CLI, -x and -ox); --effort <level> sets effort (in execute mode it needs a model); --mode also accepts a model ID. Interactively, Ctrl+S opens the model selector.",
+        "quote": "From the CLI and the SDKs, --model (or the model option) picks the model for a new thread by its ID, written provider/name, instead of --mode.",
+        "source": "https://ampcode.com/docs/model-selector"
       },
       "providers": {
         "value": "Models served and billed by Amp, chosen per mode; can route through your own API keys or subscriptions",
@@ -1869,7 +1853,7 @@
       "sandbox": {
         "value": "None locally",
         "detail": "No built-in local sandbox. The docs recommend a policy plugin or an isolated environment, or running remotely in an Amp orb (-ox).",
-        "quote": "If you\nregularly work with untrusted sources, consider creating\n[a custom policy plugin](/docs/customize/plugins), or using an isolated development environment.",
+        "quote": "If you regularly work with untrusted sources, consider creating a custom policy plugin, or using an isolated development environment.",
         "source": "https://ampcode.com/docs/tools"
       },
       "mcp": {
@@ -1964,14 +1948,13 @@
       ],
       "open_questions": [
         "The CLI docs don't mention a --dangerously-allow-all flag. The current docs say Amp never asks for approval, so the flag may have been removed or may no longer matter.",
-        "The CLI docs don't document a command-line flag for choosing the mode or model in execute mode. The UI uses the Dial (Ctrl+S).",
         "The Homebrew install command wasn't captured because it renders client-side.",
         "No documented exit-code semantics for `amp -x`.",
         "Where saved login credentials are stored on disk is not documented.",
         "It's unclear whether the npm package @sourcegraph/amp is still a supported install method, since the docs show only the script and Homebrew.",
         "No public license text or source repo was found."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`AMP_API_KEY`"
     },
     {
@@ -1989,7 +1972,7 @@
         "quote": "GitHub grants you a non‑exclusive, non‑transferable, royalty‑free license to install and run copies of the GitHub Copilot CLI",
         "source": "https://github.com/github/copilot-cli/blob/main/LICENSE.md"
       },
-      "latest_version_checked": "1.0.98",
+      "latest_version_checked": "1.0.126",
       "install": [
         {
           "label": "Install script",
@@ -2002,22 +1985,22 @@
           "label": "npm",
           "command": "npm install -g @github/copilot",
           "requirements": null,
-          "quote": "Install with [npm](https://www.npmjs.com/package/@github/copilot) (macOS, Linux, and Windows):",
+          "quote": "Install with npm ... (macOS, Linux, and Windows):",
           "source": "https://github.com/github/copilot-cli"
         }
       ],
       "headless_doc": {
         "value": "copilot -p \"<task>\"",
         "detail": "copilot -p \"<prompt>\" -s --no-ask-user --allow-tool='write, shell(git:*)'",
-        "notes": "Runs the prompt and exits when done. Prints the response to stdout. -s/--silent drops usage stats. Piping a prompt on stdin also works. The exit summary includes a `copilot --resume=SESSION-ID` hint. -p waits up to COPILOT_TASK_WAIT_TIMEOUT_SECONDS (default 600) for background tasks.",
-        "quote": "Execute a prompt programmatically (exits after completion).",
+        "notes": "Runs the prompt and exits when done. Prints the response to stdout. -s/--silent drops usage stats. Piping a prompt on stdin also works. Exits nonzero if interrupted or the final response is empty (130 for Ctrl+C, 143 for SIGTERM). The exit summary includes a `copilot --resume=SESSION-ID` hint. -p waits up to COPILOT_TASK_WAIT_TIMEOUT_SECONDS (default 600) for background tasks.",
+        "quote": "Execute a prompt programmatically. The CLI exits after completion",
         "source": "https://docs.github.com/en/copilot/reference/cli-command-reference"
       },
       "auto_approve": {
         "value": "`--allow-all-tools` (or `--allow-all` / `--yolo`); safer: `--allow-tool='shell(git:*)'`, `--deny-tool`",
-        "detail": "--allow-all-tools (env COPILOT_ALLOW_ALL), --allow-all / --yolo (= --allow-all-tools --allow-all-paths --allow-all-urls). Safer: --allow-tool='shell(git:*)', --allow-tool=write, --deny-tool=..., --allow-url, --available-tools/--excluded-tools, plus --sandbox.",
-        "notes": "The docs recommend minimal --allow-tool grants and say to avoid --allow-all outside a sandbox. permissions.disableBypassPermissionsMode can block the allow-all options.",
-        "quote": "Allow all tools to run automatically without confirmation. Required when using the CLI programmatically (env: `COPILOT_ALLOW_ALL`).",
+        "detail": "--allow-all-tools (env COPILOT_ALLOW_ALL), --allow-all / --yolo (= --allow-all-tools --allow-all-paths --allow-all-urls). Safer: --allow-tool='shell(git:*)', --allow-tool=write, --deny-tool=..., --allow-url, --available-tools/--excluded-tools, plus --sandbox. New: --assisted-approval (non-interactive only) has a safety judge approve eligible requests; takes precedence over --allow-all-tools.",
+        "notes": "Non-interactive mode can't ask, so it denies tool requests no allow rule approves. The docs recommend minimal --allow-tool grants and say to avoid --allow-all outside a sandbox. permissions.disableBypassPermissionsMode can block the allow-all options.",
+        "quote": "Grant blanket tool permissions without a model safety review or individual approval prompts. Deny rules and enterprise restrictions still apply (env: `COPILOT_ALLOW_ALL`).",
         "source": "https://docs.github.com/en/copilot/reference/cli-command-reference"
       },
       "json_output": {
@@ -2028,8 +2011,8 @@
       },
       "resume": {
         "value": "`--resume[=id]`, `--continue`",
-        "detail": "--resume[=ID|name] / -r, --continue (most recent session), --session-id ID",
-        "quote": "Resume the most recent session in the current working directory, falling back to the globally most recent session.",
+        "detail": "--resume[=ID|name] / -r, --continue (most recent session for the current repo and branch, then repo, then cwd, then global), --session-id ID",
+        "quote": "Resume the most recent session for the current repository and branch, falling back to the current repository, then the current working directory, then the globally most recent session.",
         "source": "https://docs.github.com/en/copilot/reference/cli-command-reference"
       },
       "model_flag": {
@@ -2161,10 +2144,10 @@
       "open_questions": [
         "The README's billing text ('monthly quota of premium requests is reduced by one') conflicts with the docs, which say AI credits are charged by token. The docs look newer.",
         "Neither the npm metadata nor the README gives a minimum Node.js version for the npm install.",
-        "The CLI reference documents no specific process exit codes.",
+        "The CLI reference documents exit statuses only for interruption (130 Ctrl+C, 143 SIGTERM) and nonzero for empty final responses; no full exit-code table.",
         "No env var or flag to opt out of telemetry is documented. Only OpenTelemetry export is."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`COPILOT_GITHUB_TOKEN` (fine-grained PAT), or `copilot login --device-code`"
     },
     {
@@ -2182,7 +2165,7 @@
         "quote": "# Functional Source License, Version 1.1, MIT Future License",
         "source": "https://github.com/charmbracelet/crush/blob/main/LICENSE.md"
       },
-      "latest_version_checked": "0.98.1",
+      "latest_version_checked": "1.0.0",
       "install": [
         {
           "label": "npm",
@@ -2195,7 +2178,7 @@
           "label": "Go",
           "command": "go install github.com/charmbracelet/crush@latest",
           "requirements": null,
-          "quote": "Or just install it with Go:",
+          "quote": "go install github.com/charmbracelet/crush@latest",
           "source": "https://github.com/charmbracelet/crush"
         }
       ],
@@ -2207,22 +2190,22 @@
         "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go"
       },
       "auto_approve": {
-        "value": "`crush run` approves every action on its own; `--yolo` exists only for the interactive UI",
-        "detail": "crush run auto-approves all permission requests for its session (no flag needed). For the interactive TUI: crush --yolo / -y, or `permissions allow <tools...>` in crushrc.",
-        "notes": "Per source code, RunNonInteractive calls AutoApproveSession for the run's session. --yolo is defined on the root command only (rootCmd.Flags, not persistent), so it is not a documented `crush run` flag. Tools can be hidden entirely with `permissions deny bash ...`.",
-        "quote": "// Automatically approve all permission requests for this non-interactive\n\t// session.\n\tapp.Permissions.AutoApproveSession(sess.ID)",
-        "source": "https://github.com/charmbracelet/crush/blob/main/internal/app/app.go"
+        "value": "`crush run` approves permission prompts on its own but refuses dangerous commands unless `-yy` is passed",
+        "detail": "crush run auto-approves its session's permission requests (no flag needed) but still refuses commands on the built-in dangerous list (e.g. curl, ssh, sudo, package managers) unless run with -yy. Interactive TUI: -y/--yolo (skip prompts, dangerous commands blocked), -yy (sysadmin: allow those too), or `permissions allow <tools...>` in crushrc.",
+        "notes": "As of 1.0.0, -y/--yolo and --normal are persistent root flags and appear in `crush run --help`. Source still calls AutoApproveSession for the run's session (internal/app/app.go). The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`.",
+        "quote": "The configured mode only shapes interactive sessions: `crush run` always codes, and skips the dangerous command block list only when `-yy` is given.",
+        "source": "https://crush.charm.land/configuration/options"
       },
       "json_output": {
         "value": null,
         "quote": "runCmd.Flags().BoolP(\"quiet\", \"q\", false, \"Hide spinner\")",
-        "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go"
+        "source": "https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/run.go"
       },
       "resume": {
         "value": "`crush run --continue` / `--session <id>`",
         "detail": "crush run --continue / -C (most recent session) or --session / -s <id>; same flags on the TUI",
         "quote": "runCmd.Flags().BoolP(\"continue\", \"C\", false, \"Continue the most recent session\")",
-        "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go"
+        "source": "https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/run.go"
       },
       "model_flag": {
         "value": "`-m provider/model`",
@@ -2238,21 +2221,21 @@
       },
       "instructions_file": {
         "value": "`AGENTS.md`, `CRUSH.md`, `CLAUDE.md`",
-        "detail": "Project context files by default include AGENTS.md, CRUSH.md, CLAUDE.md, CLAUDE.local.md (and case variants); global ~/.config/crush/CRUSH.md and ~/.config/AGENTS.md; /init writes AGENTS.md",
-        "quote": "By\ndefault, this file is named `AGENTS.md`, but you can customize the name and\nlocation with the `initialize-as` option:",
-        "source": "https://github.com/charmbracelet/crush"
+        "detail": "Project context files by default include AGENTS.md, CRUSH.md, CLAUDE.md, GEMINI.md, .cursorrules, .github/copilot-instructions.md, CLAUDE.local.md, CRUSH.local.md; global ~/.config/crush/CRUSH.md and ~/.config/AGENTS.md; init writes AGENTS.md (option initialize-as)",
+        "quote": "In each project, Crush also reads well-known context files from the working directory, including `AGENTS.md`, `CRUSH.md`, `CLAUDE.md`, `GEMINI.md`",
+        "source": "https://crush.charm.land/advanced/global-context"
       },
       "config_dir": {
         "value": "`crushrc` (project or `~/.config/crush/`); state in `~/.local/share/crush/`",
         "detail": "./.crushrc, ./crushrc, ~/.config/crush/crushrc (legacy crush.json still supported); state in ~/.local/share/crush/crush.json; override with CRUSH_GLOBAL_CONFIG / CRUSH_GLOBAL_DATA; logs in ./.crush/logs/crush.log",
         "quote": "| 3        | `~/.config/crush/crushrc` | `%USERPROFILE%\\.config\\crush\\crushrc` |",
-        "source": "https://github.com/charmbracelet/crush"
+        "source": "https://crush.charm.land/configuration"
       },
       "sandbox": {
         "value": "None; permission rules only",
         "detail": "None documented; permission prompts / allow-deny lists only",
         "quote": "By default, Crush will ask you for permission before running tool calls.",
-        "source": "https://github.com/charmbracelet/crush"
+        "source": "https://crush.charm.land/configuration/permissions"
       },
       "mcp": {
         "value": "Yes: stdio, HTTP and SSE",
@@ -2261,23 +2244,23 @@
         "source": "https://github.com/charmbracelet/crush"
       },
       "pricing_note": {
-        "value": "Free with your own provider keys; optional Charm Hyper subscription",
-        "detail": "Free to use with your own provider keys; Charm also offers Hyper, a subscription provider with a free tier.",
-        "quote": "It’s subscription-based,\nwith a free tier, and optimized for Crush.",
+        "value": "Free with your own provider keys; optional Charm Hyper provider (subscription or prepaid)",
+        "detail": "Free to use with your own provider keys; Charm also offers Hyper, its official model provider, with subscription and prepaid options.",
+        "quote": "There are subscription and prepaid options, including\nzero data retention (ZDR).",
         "source": "https://github.com/charmbracelet/crush"
       },
       "providers_short": "Many providers, local",
       "server_mode": {
         "value": "`crush server`",
-        "detail": "`crush server` (starts the Crush server; TUIs/clients connect, -H/--host for TCP or Unix socket); clients sharing a --cwd share a workspace",
-        "quote": "When Crush is run against a shared backend (for example two TUIs talking to\nthe same `crush serve`), clients are grouped into **workspaces** keyed by\ntheir resolved `--cwd`.",
-        "source": "https://github.com/charmbracelet/crush"
+        "detail": "`crush server` runs a shared backend; client/server mode is off by default and is enabled with CRUSH_CLIENT_SERVER=1 (or `option experimental client-server true`); -H/--host for TCP or Unix socket; clients sharing a --cwd share a workspace",
+        "quote": "When Crush is run against a shared backend (for example two TUIs talking to\nthe same `crush server`), clients are grouped into **workspaces** keyed by\ntheir resolved `--cwd`.",
+        "source": "https://crush.charm.land/advanced/sessions"
       },
       "update_env": {
         "value": "`CRUSH_DISABLE_METRICS=1` or `DO_NOT_TRACK=1`",
         "detail": "CRUSH_DISABLE_METRICS=1 or DO_NOT_TRACK=1 (metrics); CRUSH_DISABLE_PROVIDER_AUTO_UPDATE=1 (provider catalog auto-update)",
         "quote": "export CRUSH_DISABLE_METRICS=1",
-        "source": "https://github.com/charmbracelet/crush"
+        "source": "https://crush.charm.land/advanced/metrics"
       },
       "auth": [
         {
@@ -2299,25 +2282,27 @@
             "VERTEXAI_LOCATION",
             "AWS_PROFILE",
             "AWS_BEARER_TOKEN_BEDROCK",
-            "HF_TOKEN"
+            "HF_TOKEN",
+            "AZURE_OPENAI_API_ENDPOINT",
+            "XAI_API_KEY"
           ],
           "how": "Export the provider's env var before running crush/crush run; no browser needed.",
-          "quote": "That said, you can also set environment variables for preferred providers:",
-          "source": "https://github.com/charmbracelet/crush"
+          "quote": "Provider credentials are picked up automatically from these environment\nvariables:",
+          "source": "https://crush.charm.land/reference/environment-variables"
         },
         {
           "method": "crushrc provider definition",
           "env": [],
           "how": "Define a provider in ~/.config/crush/crushrc with `provider add <id> --type ... --base-url ... --api-key \"$(...)\"` (Bash-based config).",
           "quote": "A `crushrc` is just Bash with some Crush-specific builtins.",
-          "source": "https://github.com/charmbracelet/crush"
+          "source": "https://crush.charm.land/configuration"
         },
         {
           "method": "subscription / platform login",
           "env": [],
-          "how": "`crush login [hyper|copilot|openai|grok]`. Whether these flows work without a local browser is not documented.",
-          "quote": "Available platforms are: hyper, copilot, openai (chatgpt), grok (xai).",
-          "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/login.go"
+          "how": "`crush login [hyper|copilot|openai|grok]` (plus OAuth providers declared by plugins). Whether these flows work without a local browser is not documented.",
+          "quote": "Available platforms are: hyper, copilot, openai (chatgpt), grok (xai),",
+          "source": "https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/login.go"
         }
       ],
       "run": {
@@ -2327,7 +2312,7 @@
         "explain": [
           [
             "run",
-            "Run one prompt non-interactively. It approves every permission request for that run"
+            "Run one prompt non-interactively. It approves permission requests for that run, but refuses dangerous commands (curl, ssh, sudo, package managers) unless -yy is added"
           ],
           [
             "-q",
@@ -2350,7 +2335,7 @@
         },
         {
           "text": "crushrc runs as full Bash and $(...) in crush.json executes at load time; don't run Crush in a cloned repo whose .crushrc you haven't reviewed",
-          "source": "https://github.com/charmbracelet/crush"
+          "source": "https://crush.charm.land/configuration"
         },
         {
           "text": "License is FSL-1.1-MIT (source-available, not OSI open source until the MIT conversion)",
@@ -2358,29 +2343,32 @@
         },
         {
           "text": "Pseudonymous usage metrics are on by default; disable with CRUSH_DISABLE_METRICS=1 or DO_NOT_TRACK=1",
-          "source": "https://github.com/charmbracelet/crush"
+          "source": "https://crush.charm.land/advanced/metrics"
         },
         {
           "text": "Provider list auto-updates from Catwalk; disable with CRUSH_DISABLE_PROVIDER_AUTO_UPDATE=1 for offline/air-gapped containers",
-          "source": "https://github.com/charmbracelet/crush"
+          "source": "https://crush.charm.land/reference/environment-variables"
         },
         {
-          "text": "With a shared `crush serve` backend, --yolo is first-wins per workspace",
-          "source": "https://github.com/charmbracelet/crush"
+          "text": "With a shared `crush server` backend, --yolo is first-wins per workspace",
+          "source": "https://crush.charm.land/advanced/sessions"
         },
         {
-          "text": "`crush run` options are documented in `crush run --help` rather than the README, so check it on the version you install",
-          "source": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go"
+          "text": "`crush run` flags are in `crush run --help` and the docs site CLI reference; check them on the version you install",
+          "source": "https://crush.charm.land/reference/cli-reference"
+        },
+        {
+          "text": "Since 1.0.0, `crush run` refuses commands on the dangerous list (curl, ssh, sudo, package managers) unless run with `-yy`; edit the list with `permissions block` / `permissions unblock` in crushrc",
+          "source": "https://crush.charm.land/configuration/options"
         }
       ],
       "open_questions": [
-        "`crush run` flags and its auto-approval behaviour are only documented in source/--help, not the README; re-verify with `crush run --help` on the pinned version.",
+        "Whether `-y`/`-yy` passed to `crush run` changes anything beyond the dangerous-command list (the run is auto-approved either way) is not spelled out; check `crush run --help` on the pinned version.",
         "No JSON / machine-readable output flag found for `crush run`.",
         "Whether `crush login` (hyper/copilot/openai/grok) works without a browser on a headless server is not documented.",
-        "Exact file where API keys entered via the TUI/`crush login` are stored (likely the global data config ~/.local/share/crush/crush.json) is not explicitly documented.",
-        "README calls it `crush serve` in one place while the command defined in source is `crush server`."
+        "Exact file where API keys entered via the TUI/`crush login` are stored (likely the global data config ~/.local/share/crush/crush.json) is not explicitly documented."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "Provider key, e.g. `ANTHROPIC_API_KEY`"
     },
     {
@@ -2396,9 +2384,9 @@
         "value": "Proprietary",
         "open_source": false,
         "quote": "UNLICENSED",
-        "source": "https://www.npmjs.com/package/droid"
+        "source": "https://registry.npmjs.org/droid/latest"
       },
-      "latest_version_checked": "0.243.0",
+      "latest_version_checked": "1.34.0",
       "install": [
         {
           "label": "npm",
@@ -2425,8 +2413,8 @@
       "auto_approve": {
         "value": "`droid exec --auto low|medium|high`; `--skip-permissions-unsafe` for disposable environments. Read-only by default",
         "detail": "--auto low|medium|high (tiered); --skip-permissions-unsafe skips all prompts (disposable environments only; cannot combine with --auto). Default with no flag is read-only.",
-        "notes": "low allows file edits. medium adds installs, builds, tests and local git commits. high adds git push, deploys and migrations. Permission-rule blocks still apply even with --skip-permissions-unsafe. Preview them with `droid rules check`.",
-        "quote": "The default is spec-mode, where the agent is only allowed to execute read-only operations; add `--auto` to enable edits and commands, with risk tiers gating what can run.",
+        "notes": "low allows project file edits. medium adds trusted package installs, builds, tests, local git operations, git push and `gh pr create`. high adds force pushes, other remote writes, deploys and migrations. Permission-rule blocks still apply even with --skip-permissions-unsafe. Preview them with `droid rules check`.",
+        "quote": "By default the run is read-only: Droid can read files and run read-only commands, but can't edit anything. Add `--auto` to allow edits and commands, with risk tiers gating what can run.",
         "source": "https://docs.factory.com/droid-exec/overview"
       },
       "json_output": {
@@ -2467,9 +2455,9 @@
       },
       "sandbox": {
         "value": "Optional: bubblewrap + seccomp on Linux",
-        "detail": "Optional OS-level sandbox, turned on with sandbox.enabled=true. Linux and WSL2 use bubblewrap plus seccomp. Mode is per-command (default) or whole-process. Network is limited to allowed domains. If isolation isn't available, commands are blocked rather than run unsandboxed.",
-        "quote": "**Linux and WSL2**: [bubblewrap](https://github.com/containers/bubblewrap) with a seccomp filter provides the same confinement.",
-        "source": "https://docs.factory.com/autonomy-and-safety/sandbox"
+        "detail": "Optional OS-level sandbox, turned on with sandbox.enabled=true. Linux uses bubblewrap plus seccomp (also used under WSL2); native Windows uses Microsoft MXC. Mode is per-command (default) or whole-process. Network is limited to allowed domains. If isolation isn't available, commands are blocked rather than run unsandboxed.",
+        "quote": "**Linux**: [bubblewrap](https://github.com/containers/bubblewrap) with a seccomp filter provides the same confinement.",
+        "source": "https://docs.factory.com/autonomy-and-safety/sandbox.md"
       },
       "mcp": {
         "value": "Yes: `droid mcp add`, `.factory/mcp.json`",
@@ -2478,10 +2466,10 @@
         "source": "https://docs.factory.com/harness/mcp"
       },
       "pricing_note": {
-        "value": "Factory Pro, Plus or Max plan",
-        "detail": "Individual plans Pro $20/mo, Plus $100/mo, Max $200/mo all include Droid CLI, with rolling rate limits and prepaid Extra Usage. Org plans are separate.",
-        "quote": "Pro, Plus, and Max include the Factory App, Droid CLI, and Droid SDK, with usage governed by rolling Rate Limits.",
-        "source": "https://docs.factory.com/pricing/individuals"
+        "value": "Free (bring your own inference) or Factory Pro, Plus or Max plan",
+        "detail": "Free plan: bring your own inference (ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway sign-in, or your own API keys). Pro $20/mo, Plus $100/mo, Max $200/mo add Factory Managed Inference with rolling rate limits and prepaid Extra Usage. Org plans are separate.",
+        "quote": "**Pro, Plus, and Max:** Factory Managed Inference, with usage governed by rolling Rate Limits.",
+        "source": "https://docs.factory.com/pricing/individuals.md"
       },
       "providers_short": "Factory models; BYO key",
       "update_env": {
@@ -2512,7 +2500,7 @@
           ],
           [
             "--auto medium",
-            "Allow edits, installs, builds, tests and local commits. `low` allows edits only; `high` adds pushes and deploys"
+            "Allow edits, installs, builds, tests and git operations including push and opening PRs. `low` allows edits only; `high` adds force pushes and deploys"
           ]
         ]
       },
@@ -2564,7 +2552,7 @@
         "No env var for disabling telemetry was found in the CLI docs. An enterprise telemetry page exists but wasn't checked.",
         "The npm metadata points at a repo (github.com/Factory-AI/factory) that may not be public. The license is UNLICENSED."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`FACTORY_API_KEY`"
     },
     {
@@ -2582,7 +2570,7 @@
         "quote": "Apache License 2.0",
         "source": "https://github.com/google-gemini/gemini-cli"
       },
-      "latest_version_checked": "0.64.0",
+      "latest_version_checked": "0.73.0",
       "install": [
         {
           "label": "npm",
@@ -2782,7 +2770,7 @@
         "NO_BROWSER env var and cached OAuth credential path not confirmed in fetched docs.",
         "GOOGLE_GENAI_USE_VERTEXAI appears in README but not on the authentication docs page."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`GEMINI_API_KEY`, or a Vertex AI service account"
     },
     {
@@ -2800,7 +2788,7 @@
         "quote": "Apache License\n                           Version 2.0, January 2004",
         "source": "https://github.com/aaif-goose/goose/blob/main/LICENSE"
       },
-      "latest_version_checked": "1.54.0",
+      "latest_version_checked": "1.63.0",
       "install": [
         {
           "label": "Install script",
@@ -2819,9 +2807,9 @@
       },
       "auto_approve": {
         "value": "`GOOSE_MODE=auto` (the default): acts without asking",
-        "detail": "GOOSE_MODE=auto (also the default). Other modes: approve, smart_approve, chat.",
+        "detail": "GOOSE_MODE=auto (also the default). Other modes: approve, smart_approve.",
         "notes": "Autonomous mode is the default, so goose edits files and runs shell commands without asking unless GOOSE_MODE is changed. The headless tutorial explicitly sets GOOSE_MODE=auto for non-interactive execution.",
-        "quote": "| `GOOSE_MODE` | Controls how goose handles tool execution | \"auto\", \"approve\", \"chat\", \"smart_approve\" | \"auto\" |",
+        "quote": "| `GOOSE_MODE` | Controls how goose handles tool execution | \"auto\", \"approve\", \"smart_approve\" | \"auto\" |",
         "source": "https://goose-docs.ai/docs/guides/environment-variables"
       },
       "json_output": {
@@ -2844,8 +2832,8 @@
       },
       "providers": {
         "value": "Anthropic, OpenAI, Gemini, Ollama, OpenRouter, Azure, Bedrock, Groq, GitHub Copilot, custom OpenAI-compatible endpoints and more",
-        "detail": "15+ providers: Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter, Azure, Bedrock, Groq, GitHub Copilot, local LLMs, custom OpenAI-compatible endpoints, plus ACP agent providers",
-        "quote": "goose works with 15+ providers — Anthropic, OpenAI, Google, Ollama, OpenRouter, Azure, Bedrock, and more.",
+        "detail": "Over 85 providers, including Anthropic, OpenAI, Google Gemini, Ollama, OpenRouter, Azure, Amazon Bedrock, Groq, GitHub Copilot, custom OpenAI-compatible endpoints and ACP agent providers; can also load local models directly without a separate model server",
+        "quote": "connect to over 85 providers, including Anthropic, OpenAI, Gemini, OpenRouter, and Amazon Bedrock",
         "source": "https://github.com/aaif-goose/goose"
       },
       "instructions_file": {
@@ -2869,7 +2857,7 @@
       "mcp": {
         "value": "Yes: extensions are MCP servers",
         "detail": "Yes: extensions are MCP servers; configure in config.yaml / `goose configure`, or per run with --with-extension, --with-streamable-http-extension, --with-builtin",
-        "quote": "Connect to 70+ extensions via the [Model Context Protocol](https://modelcontextprotocol.io/) open standard.",
+        "quote": "Connect tools and data through the Model Context Protocol (MCP)",
         "source": "https://github.com/aaif-goose/goose"
       },
       "pricing_note": {
@@ -2992,7 +2980,7 @@
         "Whether `goose run` accepts the prompt as a positional argument (vs -t/-i) is not documented; use -t.",
         "Whether the CLI auto-updates on its own: not documented; only manual `goose update` is described."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`GOOSE_PROVIDER`, `GOOSE_MODEL` and the provider key"
     },
     {
@@ -3010,7 +2998,7 @@
         "quote": "Apache-2.0 license",
         "source": "https://github.com/QwenLM/qwen-code"
       },
-      "latest_version_checked": "0.25.2",
+      "latest_version_checked": "0.30.1",
       "install": [
         {
           "label": "npm",
@@ -3030,7 +3018,7 @@
       "headless_doc": {
         "value": "qwen -p \"<task>\"",
         "detail": "qwen -p \"<prompt>\" (or --prompt; or pipe stdin: echo \"...\" | qwen)",
-        "notes": "Documented exit codes: 53 turn-cap exceeded, 55 run-level budget abort, 130 SIGINT; full table not documented.",
+        "notes": "Documented exit codes: 53 turn-cap exceeded, 55 run-level budget abort, 130 SIGINT; full table not documented. In 0.30.1 `--help` marks -p/--prompt deprecated in favour of a positional prompt (one-shot by default); the docs still use -p and it still works.",
         "quote": "Use the `--prompt` (or `-p`) flag to run in headless mode:",
         "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/"
       },
@@ -3090,9 +3078,9 @@
         "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/"
       },
       "pricing_note": {
-        "value": "Pay your provider's API rates, or Alibaba Cloud Coding Plan. The free Qwen OAuth tier ended on 2026-04-15",
-        "detail": "No free tier anymore (Qwen OAuth free tier ended 2026-04-15). Pay your chosen provider's API rates, or use Alibaba Cloud Coding Plan (fixed monthly subscription).",
-        "quote": "The Qwen OAuth free tier was discontinued on 2026-04-15.",
+        "value": "Qwen OAuth with a chat.qwen.ai Plus or Pro subscription, Alibaba Cloud Coding Plan or Token Plan, or your provider's API rates",
+        "detail": "Qwen OAuth now requires an active Plus or Pro subscription from chat.qwen.ai (browser sign-in, not for CI). Otherwise QwenCloud/ModelStudio Token Plan, Alibaba Cloud Coding Plan (fixed monthly fee), or pay-as-you-go API keys from any supported provider.",
+        "quote": "Qwen OAuth lets you sign in with your Qwen account and use your Plus or Pro subscription from",
         "source": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/"
       },
       "providers_short": "OpenAI-compatible, Anthropic, Gemini, local",
@@ -3117,11 +3105,12 @@
         {
           "method": "Alibaba Cloud Coding Plan (subscription)",
           "env": [
+            "BAILIAN_CODING_PLAN_API_KEY",
             "OPENAI_API_KEY",
             "OPENAI_BASE_URL"
           ],
-          "how": "Use the sk-sp-... Coding Plan key with endpoint https://coding-intl.dashscope.aliyuncs.com/v1 (international) or https://coding.dashscope.aliyuncs.com/v1 (China), via env vars or settings.json modelProviders.",
-          "quote": "Use Coding Plan or API key authentication there instead",
+          "how": "Use the sk-sp-... Coding Plan key with endpoint https://coding.dashscope.aliyuncs.com/v1 (China/Beijing) or https://coding-intl.dashscope.aliyuncs.com/v1 (international), via env vars (BAILIAN_CODING_PLAN_API_KEY + OPENAI_BASE_URL + OPENAI_MODEL, with a settings.json modelProviders entry using it as envKey) or OPENAI_API_KEY. The `qwen auth coding-plan` command was removed.",
+          "quote": "Use `https://coding.dashscope.aliyuncs.com/v1` for the China (Beijing) endpoint, or `https://coding-intl.dashscope.aliyuncs.com/v1` for the international endpoint.",
           "source": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/"
         },
         {
@@ -3161,7 +3150,7 @@
       },
       "gotchas": [
         {
-          "text": "Qwen OAuth free tier was discontinued on 2026-04-15; use an API key or Coding Plan on servers",
+          "text": "Qwen OAuth needs a chat.qwen.ai Plus or Pro subscription and a browser sign-in; on servers use an API key, Coding Plan or Token Plan",
           "source": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/"
         },
         {
@@ -3204,7 +3193,7 @@
         "Whether the sandbox is on by default is not explicitly stated.",
         "Full headless exit-code table not documented."
       ],
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-15",
       "auth_summary": "`OPENAI_API_KEY` and `OPENAI_BASE_URL` (any compatible API)"
     }
   ]

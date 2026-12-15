@@ -3,7 +3,7 @@
 Open-source, extensible AI agent, now part of the Linux Foundation's Agentic AI Foundation. This guide covers running goose on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:goose -->
-Last verified: **2026-10-19** · Docs: <https://goose-docs.ai/docs/category/getting-started> · Source: <https://github.com/aaif-goose/goose>
+Last verified: **2026-12-15** · Docs: <https://goose-docs.ai/docs/category/getting-started> · Source: <https://github.com/aaif-goose/goose>
 
 ## At a glance
 
@@ -87,7 +87,7 @@ git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 
 - **Headless mode:** Starts a session, executes, and exits when the task is complete. -q/--quiet prints only the model response to stdout. Docs recommend checking the exit code in scripts. --max-turns caps autonomy (default 1000). Docs: "The `goose run` command starts a new session, begins executing using any arguments provided and exits the session automatically once the task is complete." ([source](https://goose-docs.ai/docs/guides/running-tasks))
 
-- **Permissions:** Autonomous mode is the default, so goose edits files and runs shell commands without asking unless GOOSE_MODE is changed. The headless tutorial explicitly sets GOOSE_MODE=auto for non-interactive execution. Docs: "| `GOOSE_MODE` | Controls how goose handles tool execution | "auto", "approve", "chat", "smart_approve" | "auto" |" ([source](https://goose-docs.ai/docs/guides/environment-variables))
+- **Permissions:** Autonomous mode is the default, so goose edits files and runs shell commands without asking unless GOOSE_MODE is changed. The headless tutorial explicitly sets GOOSE_MODE=auto for non-interactive execution. Docs: "| `GOOSE_MODE` | Controls how goose handles tool execution | "auto", "approve", "smart_approve" | "auto" |" ([source](https://goose-docs.ai/docs/guides/environment-variables))
 
 ### 4. Or use this repo's container
 

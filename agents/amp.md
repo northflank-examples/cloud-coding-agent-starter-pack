@@ -3,7 +3,7 @@
 Amp's agentic coding tool (originally from Sourcegraph). This guide covers running Amp on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:amp -->
-Last verified: **2026-10-19** · Docs: <https://ampcode.com/docs>
+Last verified: **2026-12-15** · Docs: <https://ampcode.com/docs>
 
 ## At a glance
 
@@ -16,7 +16,7 @@ Last verified: **2026-10-19** · Docs: <https://ampcode.com/docs>
 | Skip permission prompts | Not needed: Amp runs tools without asking. Restrict with a policy plugin |
 | JSON output | `--stream-json` (with `-x`) |
 | Resume a session | `amp threads continue <thread-id>` |
-| Choose a model | not documented |
+| Choose a model | `--model provider/name` (plus `--effort`) |
 | Auth on a server | `AMP_API_KEY` |
 | Instructions file | `AGENTS.md` |
 | Config and credentials | `~/.config/amp/settings.json`; workspace `.amp/settings.json` |
@@ -116,12 +116,12 @@ docker run --rm --env-file .env cloud-agent run-task.sh amp "Fix the failing tes
 - <https://ampcode.com/docs/customize/agents-md>
 - <https://ampcode.com/docs/customize/mcp>
 - <https://ampcode.com/docs/customize/model-routing>
+- <https://ampcode.com/docs/model-selector>
 - <https://ampcode.com/docs/pricing>
-- <https://ampcode.com/docs/the-dial>
 - <https://ampcode.com/docs/threads>
 - <https://ampcode.com/docs/tools>
 - <https://ampcode.com/install.sh>
-- <https://www.npmjs.com/package/@sourcegraph/amp>
+- <https://registry.npmjs.org/@sourcegraph/amp/latest>
 <!-- END GENERATED: agent:amp -->
 
 ---

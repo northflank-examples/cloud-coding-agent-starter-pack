@@ -3,7 +3,7 @@
 Batteries-included fork of the Pi coding agent, with a native Rust core and 60+ model providers. This guide covers running OMP on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:omp -->
-Last verified: **2026-10-19** · Docs: <https://omp.sh/docs> · Source: <https://github.com/can1357/oh-my-pi>
+Last verified: **2026-12-15** · Docs: <https://omp.sh/docs> · Source: <https://github.com/can1357/oh-my-pi>
 
 ## At a glance
 
@@ -18,7 +18,7 @@ Last verified: **2026-10-19** · Docs: <https://omp.sh/docs> · Source: <https:/
 | Resume a session | `-c, --continue` / `-r, --resume <id>` |
 | Choose a model | `--model <id>` (e.g. `openai/gpt-5.2`, `opus`) |
 | Auth on a server | Provider key, e.g. `ANTHROPIC_API_KEY`, or `omp login <provider>` |
-| Instructions file | `AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Cursor/Copilot rules) |
+| Instructions file | `AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`) |
 | Config and credentials | `~/.omp/agent/` (`config.yml`, `models.yml`, `mcp.json`); project `.omp/` |
 | Built-in sandbox | None; run it in a container or VM |
 | MCP | Yes: `.omp/mcp.json`; imports other agents' MCP configs |
@@ -55,13 +55,13 @@ Pause the harness when you're done: compute stops and the workspace is kept. See
 curl -fsSL https://omp.sh/install | sh
 ```
 
-**bun** (requires bun 1.3.14+):
+**bun** (requires bun 1.4.4+):
 
 ```bash
 bun install -g @oh-my-pi/pi-coding-agent
 ```
 
-Check it worked: `omp --version`. Install docs: <https://github.com/can1357/oh-my-pi/blob/main/README.md>, <https://omp.sh/install>.
+Check it worked: `omp --version`. Install docs: <https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md>.
 
 ### 2. Authenticate without a browser
 
@@ -109,7 +109,7 @@ docker run --rm --env-file .env cloud-agent run-task.sh omp "Fix the failing tes
 - Default approval mode is yolo, so the agent runs shell commands without prompting unless you set tools.approvalMode or --approval-mode. ([source](https://github.com/can1357/oh-my-pi/blob/main/docs/approval-mode.md))
 - Starting omp in the home directory auto-switches to a temp dir unless --allow-home is passed; cd into the repo or use --cwd. ([source](https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md))
 - The install script puts the binary in ~/.local/bin by default (PI_INSTALL_DIR overrides) and only warns if it is not on PATH. ([source](https://omp.sh/install))
-- If bun is present on the host the install script installs via bun instead of the standalone binary; pass `sh -s -- --binary` to force the binary. ([source](https://omp.sh/install))
+- The install script installs the prebuilt binary by default (bun is only used with `--source`, or with a bare `--ref`); `--binary` is now redundant but harmless. ([source](https://omp.sh/install))
 - Alpine/musl prebuilt binary needs `apk add libstdc++ libgcc`. ([source](https://github.com/can1357/oh-my-pi/blob/main/README.md))
 - Print mode output arrives after the turn completes, not streamed; use --mode json for live event lines. ([source](https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md))
 - Print mode waits for MCP servers before its first turn; set OMP_MCP_REQUIRE_READY=1 to fail fast or OMP_MCP_TIMEOUT_MS to bound waits. ([source](https://github.com/can1357/oh-my-pi/blob/main/docs/environment-variables.md))
@@ -123,12 +123,14 @@ docker run --rm --env-file .env cloud-agent run-task.sh omp "Fix the failing tes
 - <https://github.com/can1357/oh-my-pi/blob/main/README.md>
 - <https://github.com/can1357/oh-my-pi/blob/main/docs/approval-mode.md>
 - <https://github.com/can1357/oh-my-pi/blob/main/docs/cli-reference.md>
-- <https://github.com/can1357/oh-my-pi/blob/main/docs/context-files.md>
 - <https://github.com/can1357/oh-my-pi/blob/main/docs/environment-variables.md>
-- <https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md>
 - <https://github.com/can1357/oh-my-pi/blob/main/docs/providers.md>
 - <https://github.com/can1357/oh-my-pi/blob/main/docs/settings.md>
 - <https://omp.sh/install>
+- <https://raw.githubusercontent.com/can1357/oh-my-pi/main/README.md>
+- <https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/cli-reference.md>
+- <https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/context-files.md>
+- <https://raw.githubusercontent.com/can1357/oh-my-pi/main/docs/mcp-config.md>
 <!-- END GENERATED: agent:omp -->
 
 ---

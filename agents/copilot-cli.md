@@ -3,7 +3,7 @@
 GitHub Copilot's coding agent in the terminal. This guide covers running GitHub Copilot CLI on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:copilot-cli -->
-Last verified: **2026-10-19** · Docs: <https://docs.github.com/copilot/concepts/agents/about-copilot-cli> · Source: <https://github.com/github/copilot-cli>
+Last verified: **2026-12-15** · Docs: <https://docs.github.com/copilot/concepts/agents/about-copilot-cli> · Source: <https://github.com/github/copilot-cli>
 
 ## At a glance
 
@@ -88,9 +88,9 @@ git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 | `--allow-all-tools` | Run tools, including shell commands, without asking. Narrow it with `--allow-tool` / `--deny-tool` |
 | `--no-ask-user` | Don't stop to ask clarifying questions |
 
-- **Headless mode:** Runs the prompt and exits when done. Prints the response to stdout. -s/--silent drops usage stats. Piping a prompt on stdin also works. The exit summary includes a `copilot --resume=SESSION-ID` hint. -p waits up to COPILOT_TASK_WAIT_TIMEOUT_SECONDS (default 600) for background tasks. Docs: "Execute a prompt programmatically (exits after completion)." ([source](https://docs.github.com/en/copilot/reference/cli-command-reference))
+- **Headless mode:** Runs the prompt and exits when done. Prints the response to stdout. -s/--silent drops usage stats. Piping a prompt on stdin also works. Exits nonzero if interrupted or the final response is empty (130 for Ctrl+C, 143 for SIGTERM). The exit summary includes a `copilot --resume=SESSION-ID` hint. -p waits up to COPILOT_TASK_WAIT_TIMEOUT_SECONDS (default 600) for background tasks. Docs: "Execute a prompt programmatically. The CLI exits after completion" ([source](https://docs.github.com/en/copilot/reference/cli-command-reference))
 
-- **Permissions:** The docs recommend minimal --allow-tool grants and say to avoid --allow-all outside a sandbox. permissions.disableBypassPermissionsMode can block the allow-all options. Docs: "Allow all tools to run automatically without confirmation. Required when using the CLI programmatically (env: `COPILOT_ALLOW_ALL`)." ([source](https://docs.github.com/en/copilot/reference/cli-command-reference))
+- **Permissions:** Non-interactive mode can't ask, so it denies tool requests no allow rule approves. The docs recommend minimal --allow-tool grants and say to avoid --allow-all outside a sandbox. permissions.disableBypassPermissionsMode can block the allow-all options. Docs: "Grant blanket tool permissions without a model safety review or individual approval prompts. Deny rules and enterprise restrictions still apply (env: `COPILOT_ALLOW_ALL`)." ([source](https://docs.github.com/en/copilot/reference/cli-command-reference))
 
 ### 4. Or use this repo's container
 

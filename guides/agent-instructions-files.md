@@ -9,10 +9,10 @@
 | --- | --- |
 | [Claude Code](../agents/claude-code.md) | `CLAUDE.md`; reads `AGENTS.md` only when there's no `CLAUDE.md` |
 | [Codex CLI](../agents/codex.md) | `AGENTS.md` (and `AGENTS.override.md`) |
-| [Cursor CLI](../agents/cursor-cli.md) | `.cursor/rules`, `AGENTS.md`, `CLAUDE.md` |
+| [Grok Build CLI (formerly Cursor CLI)](../agents/cursor-cli.md) | `AGENTS.md`, `CLAUDE.md`, `.grok/rules/*.md` |
 | [OpenCode](../agents/opencode.md) | `AGENTS.md` (falls back to `CLAUDE.md` in OpenCode 1) |
 | [Pi](../agents/pi.md) | `AGENTS.md` or `CLAUDE.md` |
-| [OMP](../agents/omp.md) | `AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Cursor/Copilot rules) |
+| [OMP](../agents/omp.md) | `AGENTS.md` (also `.omp/AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`) |
 | [Devin CLI](../agents/devin-cli.md) | `AGENTS.md` (also `CLAUDE.md` and other tools' rule files) |
 | [Aider](../agents/aider.md) | None loaded automatically; pass e.g. `--read CONVENTIONS.md` |
 | [Amp](../agents/amp.md) | `AGENTS.md` |

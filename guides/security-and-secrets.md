@@ -30,7 +30,7 @@ Minimum permissions for an agent that pushes branches and opens PRs: **Contents:
 | Claude Code | Bedrock, Vertex AI, Foundry | Uses your cloud provider's IAM, so you can use workload identity instead of static keys |
 | Codex | `CODEX_API_KEY` | Pass it only to the `codex exec` invocation that needs it |
 | Codex | `~/.codex/auth.json` | Created by `codex login`. Contains access tokens, so never commit or share it |
-| Cursor CLI | `CURSOR_API_KEY` | A user API key from the Cursor dashboard |
+| Grok Build CLI (formerly Cursor CLI) | `XAI_API_KEY` | An xAI API key ([docs](https://docs.grok.com/build/enterprise)) |
 | GitHub Copilot CLI | `COPILOT_GITHUB_TOKEN` | A fine-grained PAT with only the "Copilot Requests" permission. Keep it separate from the token the agent pushes with. Without a system keychain, `copilot login` stores its token in plain text under `~/.copilot/` |
 | Amp | `AMP_API_KEY` | A long-lived `sgamp_` access token |
 | Factory Droid | `FACTORY_API_KEY` | From Factory's API key settings |

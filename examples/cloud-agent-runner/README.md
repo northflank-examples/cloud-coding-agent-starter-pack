@@ -83,8 +83,8 @@ claude -p "Fix the failing tests" --permission-mode acceptEdits \
   --allowedTools "Read,Edit,Write,Bash" --output-format json
 # Codex CLI
 codex exec --sandbox workspace-write "Fix the failing tests"
-# Cursor CLI
-agent -p --force --trust --output-format text "Fix the failing tests"
+# Grok Build CLI (formerly Cursor CLI)
+grok -p "Fix the failing tests" --always-approve --output-format plain
 # OpenCode
 opencode run --auto -m anthropic/claude-sonnet-5-5 "Fix the failing tests"
 # Pi

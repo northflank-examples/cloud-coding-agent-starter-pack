@@ -1,33 +1,33 @@
-# How to run Cursor CLI in the cloud
+# How to run Grok Build CLI (formerly Cursor CLI) in the cloud
 
-Cursor's coding agent in the terminal (command: `agent`). This guide covers running Cursor CLI on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
+Grok Build's coding agent in the terminal (command: `grok`), which replaced the Cursor CLI (`agent`) after SpaceX acquired Cursor. This guide covers running it on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:cursor-cli -->
-Last verified: **2026-10-19** · Docs: <https://cursor.com/docs/cli/overview>
+Last verified: **2026-12-15** · Docs: <https://docs.grok.com/build/overview>
 
 ## At a glance
 
 |  |  |
 | --- | --- |
-| Made by | Cursor (Anysphere) |
+| Made by | SpaceX (Grok Build, formerly Cursor / Anysphere) |
 | Licence | Proprietary |
-| Models | Models available on your Cursor account (Anthropic, OpenAI and others, or `auto`); bring-your-own AWS Bedrock |
-| Headless command | `agent -p "<task>"` |
-| Skip permission prompts | `--force` (alias `--yolo`) plus `--trust` in headless mode; or allow/deny rules in `cli-config.json` |
-| JSON output | `--output-format json` or `stream-json` |
-| Resume a session | `--resume [chatId]`, `--continue` |
-| Choose a model | `--model <model>` (`agent models` lists them) |
-| Auth on a server | `CURSOR_API_KEY` |
-| Instructions file | `.cursor/rules`, `AGENTS.md`, `CLAUDE.md` |
-| Config and credentials | `~/.cursor/cli-config.json`; project `.cursor/cli.json` |
-| Built-in sandbox | Yes on Linux: Landlock + seccomp (kernel 6.2+); falls back to asking |
-| MCP | Yes: shares the editor's `mcp.json`; `agent mcp ...` |
+| Models | Grok models plus third-party and open-weight models (Anthropic, Google, OpenAI) depending on your plan; bring-your-own AWS Bedrock |
+| Headless command | `grok -p "<task>"` |
+| Skip permission prompts | `--always-approve` (alias `--yolo`); or allow/deny rules in `~/.grok/config.toml` |
+| JSON output | `--output-format json` or `streaming-json` |
+| Resume a session | `-r, --resume [id]`, `-c, --continue` |
+| Choose a model | `-m, --model <model>` (`grok models` lists them) |
+| Auth on a server | `XAI_API_KEY` |
+| Instructions file | `AGENTS.md`, `CLAUDE.md`, `.grok/rules/*.md` |
+| Config and credentials | `~/.grok/config.toml`; project `.grok/config.toml` |
+| Built-in sandbox | Optional, off by default: Landlock on Linux, Seatbelt on macOS |
+| MCP | Yes: `grok mcp add`, `[mcp_servers]` in `~/.grok/config.toml`; also reads `.cursor/mcp.json` |
 | Northflank Cloud Harness | built in |
-| Billing | Uses your Cursor account's plan; the CLI docs don't state which plans include it |
+| Billing | Uses your Grok Build (SpaceXSI) account plan credits, or an xAI API key; the CLI docs don't list plans |
 
-## Option 1: Run Cursor CLI on Northflank Cloud Harness
+## Option 1: Run Grok Build CLI (formerly Cursor CLI) on Northflank Cloud Harness
 
-Cursor CLI is one of the agents Cloud Harness sets up for you: each harness is an isolated microVM with Cursor CLI preinstalled, your repository cloned, a persistent workspace, a web terminal and SSH access.
+Grok Build CLI (formerly Cursor CLI) is one of the agents Cloud Harness sets up for you: each harness is an isolated microVM with Grok Build CLI (formerly Cursor CLI) preinstalled, your repository cloned, a persistent workspace, a web terminal and SSH access.
 
 1. In [Northflank](https://app.northflank.com), open a project → **Harnesses** → **Create harness**.
 2. Choose **Cursor** as the agent, then pick Northflank's cloud or your own cloud account.
@@ -44,17 +44,17 @@ REPO_URL=https://github.com/your-org/your-repo \
 
 Pause the harness when you're done: compute stops and the workspace is kept. See the [Cloud Harness tutorial](../tutorials/northflank-cloud-harness/README.md).
 
-## Option 2: Run Cursor CLI on any Linux VM or container
+## Option 2: Run Grok Build CLI (formerly Cursor CLI) on any Linux VM or container
 
 ### 1. Install
 
 **Install script**:
 
 ```bash
-curl https://cursor.com/install -fsS | bash
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
 ```
 
-Check it worked: `agent --version`. Install docs: <https://cursor.com/docs/cli/installation>.
+Check it worked: `grok --version`. Install docs: <https://docs.grok.com/build/overview>.
 
 ### 2. Authenticate without a browser
 
@@ -62,8 +62,8 @@ Cloud machines usually can't open a browser login, so use one of these:
 
 | Method | Environment variables | How |
 | --- | --- | --- |
-| API key env var | `CURSOR_API_KEY` | Generate a user API key at https://cursor.com/dashboard/api, then export CURSOR_API_KEY=... (or pass --api-key <key>). ([source](https://cursor.com/docs/cli/reference/authentication)) |
-| login on headless | `NO_OPEN_BROWSER` | Run `NO_OPEN_BROWSER=1 agent login`, open the printed URL in a browser on any machine and complete the login. Check with `agent status`. ([source](https://cursor.com/docs/cli/reference/authentication)) |
+| API key env var | `XAI_API_KEY` | export XAI_API_KEY=xai-... (or model.api_key in ~/.grok/config.toml). Whether a Cursor user API key (CURSOR_API_KEY) still works is not documented (the string is present in the 2.0.21 binary). ([source](https://docs.grok.com/build/enterprise)) |
+| device-code login on headless | — | Run `grok login --device-auth`, open the printed URL on any machine with a browser and enter the code. ([source](https://docs.grok.com/build/enterprise)) |
 
 ### 3. Run a task headlessly
 
@@ -71,24 +71,23 @@ Work on a branch, let the agent finish without prompts, then commit and push for
 
 ```bash
 git switch -c agent/my-task
-agent -p --force --trust --output-format text "Fix the failing tests"
+grok -p "Fix the failing tests" --always-approve --output-format plain
 git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 ```
 
 | Part | What it does |
 | --- | --- |
-| `-p` | Print mode: run without the interactive UI and print the final response |
-| `--force` | Apply file changes and run commands without asking (alias `--yolo`) |
-| `--trust` | Trust the workspace without the interactive trust prompt |
-| `--output-format text` | Plain text output. Use `json` for one JSON result |
+| `-p` | Single-turn headless prompt: print the response and exit |
+| `--always-approve` | Auto-approve tool calls (deny rules still apply; alias `--yolo`) |
+| `--output-format plain` | Plain text output. Use `json` for one JSON object at the end |
 
-- **Headless mode:** Print mode prints the final response. Default output format is text. On failure the process exits non-zero and writes an error to stderr. Print mode is also inferred when stdout is not a TTY or stdin is piped. Docs: "Use print mode (`-p, --print`) for non-interactive scripting and automation." ([source](https://cursor.com/docs/cli/headless))
+- **Headless mode:** `-p, --single` sends one prompt, prints the response to stdout and exits. Default output format is plain; `json` gives one JSON object at the end, `streaming-json` NDJSON events. Exit-code behaviour not documented. Legacy Cursor flags (-p/--print, --force, --yolo, --trust, --output-format text) are still accepted by grok 2.0.21 as hidden aliases (parse-checked with --help), but only -f and a --trust hint are mentioned (changelog). Docs: "Use headless mode for scripts, bots, or other machine-friendly tasks." ([source](https://docs.grok.com/build/cli/headless-scripting))
 
-- **Permissions:** Headless docs say that without --force changes are only proposed, not applied. The 'Using' page says 'Cursor has full write access in non-interactive mode'. The two pages conflict. Docs: "Combine `--print` with `--force` (or `--yolo`) to modify files in scripts:" ([source](https://cursor.com/docs/cli/headless))
+- **Permissions:** The Cursor-docs conflict about print mode without --force no longer applies: the Grok docs page that described it is gone. Workspace trust in headless mode is not documented (grok accepts a hidden --trust flag). Docs: "`--always-approve` | Auto-approve all tool executions (alias `--yolo`)" ([source](https://docs.grok.com/build/cli/reference))
 
 ### 4. Or use this repo's container
 
-[`examples/cloud-agent-runner`](../examples/cloud-agent-runner/README.md) builds an image with Cursor CLI (and any other agents you list) and runs one task per container:
+[`examples/cloud-agent-runner`](../examples/cloud-agent-runner/README.md) builds an image with Grok Build CLI (formerly Cursor CLI) (and any other agents you list) and runs one task per container:
 
 ```bash
 cd examples/cloud-agent-runner
@@ -98,32 +97,25 @@ docker run --rm --env-file .env cloud-agent run-task.sh cursor-cli "Fix the fail
 
 ## Gotchas when running in the cloud
 
-- The install script puts the binary in ~/.local/bin, which you must add to PATH. ([source](https://cursor.com/docs/cli/installation))
-- Auto-updates by default. The CLI pages document no switch to turn this off. ([source](https://cursor.com/docs/cli/installation))
-- Use --trust to skip the workspace-trust prompt in headless mode. ([source](https://cursor.com/docs/cli/reference/parameters))
-- Linux sandbox needs kernel 6.2+ with Landlock v3 and unprivileged user namespaces. The standalone CLI does not ship the AppArmor profile, so you may need the cursor-sandbox-apparmor package. ([source](https://cursor.com/docs/agent/security/run-modes))
-- Behind a firewall, allowlist *.cursor.sh and *.cursorapi.com. HTTP_PROXY/HTTPS_PROXY and NODE_USE_ENV_PROXY=1 are supported, and network.useHttp1ForAgent helps with proxies that can't do HTTP/2. ([source](https://cursor.com/help/integrations/cli))
-- With --output-format json, a failed run exits non-zero and emits no JSON object, only stderr. ([source](https://cursor.com/docs/cli/reference/output-format))
-- Agent commits and PRs get a 'Made with Cursor' trailer/footer by default (attribution.* in cli-config.json). ([source](https://cursor.com/docs/cli/reference/configuration))
-- The binary is `agent`; the install script also creates a legacy `cursor-agent` symlink, both in `~/.local/bin` (checked in the script on 2026-10-16). ([source](https://cursor.com/install))
-- Always pass `--force` in headless runs: Cursor's docs disagree on whether print mode applies edits without it. ([source](https://cursor.com/docs/cli/headless))
+- Cursor CLI is now Grok Build: the binary is `grok`; the installer also links `agent` (and `cursor-agent` if free) to it. Existing Cursor CLI installs switch with `cursor-agent update --channel grok`. ([source](https://docs.grok.com/build/whats-new))
+- The installer puts links in ~/.local/bin, which you must add to PATH. Linux needs glibc 2.28+; Alpine/musl isn't supported. ([source](https://docs.grok.com/build/overview))
+- Auto-updates by default; pass --no-auto-update or set GROK_DISABLE_AUTOUPDATER in CI/containers. ([source](https://docs.grok.com/build/cli/headless-scripting))
+- The sandbox is off by default; child-network blocking is enforced on Linux only. ([source](https://docs.grok.com/build/features/sandbox))
+- Behind a firewall, allow cli-chat-proxy.grok.com and auth.x.ai (plus x.ai or storage.googleapis.com for install/update); HTTPS_PROXY/HTTP_PROXY/NO_PROXY are honoured. ([source](https://docs.grok.com/build/enterprise))
+- Project rules: .cursor/rules/*.mdc are not loaded according to the AGENTS.md page (copy to .grok/rules/*.md or AGENTS.md); the 2.0.13 changelog says they load by frontmatter. ([source](https://docs.grok.com/build/features/project-rules))
 
 ## Sources
 
-- <https://cursor.com/docs/agent/security/run-modes>
-- <https://cursor.com/docs/cli/changelog>
-- <https://cursor.com/docs/cli/github-actions>
-- <https://cursor.com/docs/cli/headless>
-- <https://cursor.com/docs/cli/installation>
-- <https://cursor.com/docs/cli/mcp>
-- <https://cursor.com/docs/cli/overview>
-- <https://cursor.com/docs/cli/reference/authentication>
-- <https://cursor.com/docs/cli/reference/configuration>
-- <https://cursor.com/docs/cli/reference/output-format>
-- <https://cursor.com/docs/cli/reference/parameters>
-- <https://cursor.com/docs/cli/using>
-- <https://cursor.com/help/integrations/cli>
-- <https://cursor.com/install>
+- <https://docs.grok.com/build/cli/headless-scripting>
+- <https://docs.grok.com/build/cli/reference>
+- <https://docs.grok.com/build/enterprise>
+- <https://docs.grok.com/build/features/mcp-servers>
+- <https://docs.grok.com/build/features/project-rules>
+- <https://docs.grok.com/build/features/sandbox>
+- <https://docs.grok.com/build/overview>
+- <https://docs.grok.com/build/settings/reference>
+- <https://docs.grok.com/build/whats-new>
+- <https://grok.com/product/build/changelog>
 <!-- END GENERATED: agent:cursor-cli -->
 
 ---

@@ -17,7 +17,7 @@ Compute plus persistent workspace storage, at list price. Excludes free credits,
 
 | Platform | Billed size | Per env-hour | Compute | Storage | Total |
 | --- | --- | --- | --- | --- | --- |
-| [Northflank Cloud Harness](../platforms/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $11.73 | $3.00 | $14.73 |
+| [Northflank Cloud Harness](../platforms/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $11.73 | $2.33 | $14.06 |
 | [Sprites (Fly.io)](../platforms/sprites.md) | 2 vCPU / 4 GiB | $0.1067 | $18.79 | $2.80 | $21.59 |
 | [E2B](../platforms/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $29.15 | $0.00 | $29.15 |
 | [Daytona](../platforms/daytona.md) | 2 vCPU / 4 GiB | $0.1656 | $29.15 | $1.18 | $30.33 |

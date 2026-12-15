@@ -3,7 +3,7 @@
 OpenAI's open-source terminal coding agent. This guide covers running Codex CLI on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:codex -->
-Last verified: **2026-10-19** · Docs: <https://learn.chatgpt.com/docs/developer-commands?surface=cli> · Source: <https://github.com/openai/codex>
+Last verified: **2026-12-15** · Docs: <https://learn.chatgpt.com/docs/developer-commands?surface=cli> · Source: <https://github.com/openai/codex>
 
 ## At a glance
 

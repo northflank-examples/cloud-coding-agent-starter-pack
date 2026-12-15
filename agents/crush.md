@@ -3,7 +3,7 @@
 Charm's terminal coding agent. This guide covers running Crush on a remote machine instead of your laptop: on Northflank Cloud Harness, on any Linux VM, or in a container. It shows how to install it, log in without a browser, run tasks headlessly with permission prompts off, and what to watch for. Every fact below is quoted from or linked to the vendor's own documentation.
 
 <!-- BEGIN GENERATED: agent:crush -->
-Last verified: **2026-10-19** · Docs: <https://github.com/charmbracelet/crush#readme> · Source: <https://github.com/charmbracelet/crush>
+Last verified: **2026-12-15** · Docs: <https://github.com/charmbracelet/crush#readme> · Source: <https://github.com/charmbracelet/crush>
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Last verified: **2026-10-19** · Docs: <https://github.com/charmbracelet/crush#r
 | Licence | FSL-1.1-MIT (source-available) |
 | Models | Anthropic, OpenAI, Gemini, OpenRouter, Bedrock, Vertex, Azure, Groq, Charm Hyper, local models and any OpenAI- or Anthropic-compatible API |
 | Headless command | `crush run "<task>"` |
-| Skip permission prompts | `crush run` approves every action on its own; `--yolo` exists only for the interactive UI |
+| Skip permission prompts | `crush run` approves permission prompts on its own but refuses dangerous commands unless `-yy` is passed |
 | JSON output | not documented |
 | Resume a session | `crush run --continue` / `--session <id>` |
 | Choose a model | `-m provider/model` |
@@ -24,7 +24,7 @@ Last verified: **2026-10-19** · Docs: <https://github.com/charmbracelet/crush#r
 | MCP | Yes: stdio, HTTP and SSE |
 | Server / API mode | `crush server` |
 | Northflank Cloud Harness | install in an empty sandbox |
-| Billing | Free with your own provider keys; optional Charm Hyper subscription |
+| Billing | Free with your own provider keys; optional Charm Hyper provider (subscription or prepaid) |
 
 ## Option 1: Run Crush on Northflank Cloud Harness
 
@@ -70,9 +70,9 @@ Cloud machines usually can't open a browser login, so use one of these:
 
 | Method | Environment variables | How |
 | --- | --- | --- |
-| API key env var | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `HYPER_API_KEY`, `GROQ_API_KEY`, `VERCEL_API_KEY`, `OPENCODE_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AZURE_OPENAI_API_KEY`, `VERTEXAI_PROJECT`, `VERTEXAI_LOCATION`, `AWS_PROFILE`, `AWS_BEARER_TOKEN_BEDROCK`, `HF_TOKEN` | Export the provider's env var before running crush/crush run; no browser needed. ([source](https://github.com/charmbracelet/crush)) |
-| crushrc provider definition | — | Define a provider in ~/.config/crush/crushrc with `provider add <id> --type ... --base-url ... --api-key "$(...)"` (Bash-based config). ([source](https://github.com/charmbracelet/crush)) |
-| subscription / platform login | — | `crush login [hyper\|copilot\|openai\|grok]`. Whether these flows work without a local browser is not documented. ([source](https://github.com/charmbracelet/crush/blob/main/internal/cmd/login.go)) |
+| API key env var | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `HYPER_API_KEY`, `GROQ_API_KEY`, `VERCEL_API_KEY`, `OPENCODE_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AZURE_OPENAI_API_KEY`, `VERTEXAI_PROJECT`, `VERTEXAI_LOCATION`, `AWS_PROFILE`, `AWS_BEARER_TOKEN_BEDROCK`, `HF_TOKEN`, `AZURE_OPENAI_API_ENDPOINT`, `XAI_API_KEY` | Export the provider's env var before running crush/crush run; no browser needed. ([source](https://crush.charm.land/reference/environment-variables)) |
+| crushrc provider definition | — | Define a provider in ~/.config/crush/crushrc with `provider add <id> --type ... --base-url ... --api-key "$(...)"` (Bash-based config). ([source](https://crush.charm.land/configuration)) |
+| subscription / platform login | — | `crush login [hyper\|copilot\|openai\|grok]` (plus OAuth providers declared by plugins). Whether these flows work without a local browser is not documented. ([source](https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/login.go)) |
 
 ### 3. Run a task headlessly
 
@@ -86,14 +86,12 @@ git add -A && git commit -m "agent: my task" && git push -u origin HEAD
 
 | Part | What it does |
 | --- | --- |
-| `run` | Run one prompt non-interactively. It approves every permission request for that run |
+| `run` | Run one prompt non-interactively. It approves permission requests for that run, but refuses dangerous commands (curl, ssh, sudo, package managers) unless -yy is added |
 | `-q` | Hide the spinner, so output is clean in logs |
 
 - **Headless mode:** Runs a single prompt non-interactively and exits; output goes to stdout (redirectable). -q/--quiet hides the spinner, -v/--verbose shows logs. Fails with 'no providers configured' if no provider is set up. Documented in CLI help/source, not in the README. Docs: "Run a single prompt in non-interactive mode and exit." ([source](https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go))
 
-- **Permissions:** Per source code, RunNonInteractive calls AutoApproveSession for the run's session. --yolo is defined on the root command only (rootCmd.Flags, not persistent), so it is not a documented `crush run` flag. Tools can be hidden entirely with `permissions deny bash ...`. Docs: "// Automatically approve all permission requests for this non-interactive
-	// session.
-	app.Permissions.AutoApproveSession(sess.ID)" ([source](https://github.com/charmbracelet/crush/blob/main/internal/app/app.go))
+- **Permissions:** As of 1.0.0, -y/--yolo and --normal are persistent root flags and appear in `crush run --help`. Source still calls AutoApproveSession for the run's session (internal/app/app.go). The dangerous list can be edited with `permissions block` / `permissions unblock`; tools can be hidden with `permissions deny`. Docs: "The configured mode only shapes interactive sessions: `crush run` always codes, and skips the dangerous command block list only when `-yy` is given." ([source](https://crush.charm.land/configuration/options))
 
 ### 4. Or use this repo's container
 
@@ -108,20 +106,29 @@ docker run --rm --env-file .env cloud-agent run-task.sh crush "Fix the failing t
 ## Gotchas when running in the cloud
 
 - crush run errors with 'no providers configured - please run 'crush' to set up a provider interactively' when nothing is configured; set a provider env var or crushrc first. ([source](https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go))
-- crushrc runs as full Bash and $(...) in crush.json executes at load time; don't run Crush in a cloned repo whose .crushrc you haven't reviewed. ([source](https://github.com/charmbracelet/crush))
+- crushrc runs as full Bash and $(...) in crush.json executes at load time; don't run Crush in a cloned repo whose .crushrc you haven't reviewed. ([source](https://crush.charm.land/configuration))
 - License is FSL-1.1-MIT (source-available, not OSI open source until the MIT conversion). ([source](https://github.com/charmbracelet/crush/blob/main/LICENSE.md))
-- Pseudonymous usage metrics are on by default; disable with CRUSH_DISABLE_METRICS=1 or DO_NOT_TRACK=1. ([source](https://github.com/charmbracelet/crush))
-- Provider list auto-updates from Catwalk; disable with CRUSH_DISABLE_PROVIDER_AUTO_UPDATE=1 for offline/air-gapped containers. ([source](https://github.com/charmbracelet/crush))
-- With a shared `crush serve` backend, --yolo is first-wins per workspace. ([source](https://github.com/charmbracelet/crush))
-- `crush run` options are documented in `crush run --help` rather than the README, so check it on the version you install. ([source](https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go))
+- Pseudonymous usage metrics are on by default; disable with CRUSH_DISABLE_METRICS=1 or DO_NOT_TRACK=1. ([source](https://crush.charm.land/advanced/metrics))
+- Provider list auto-updates from Catwalk; disable with CRUSH_DISABLE_PROVIDER_AUTO_UPDATE=1 for offline/air-gapped containers. ([source](https://crush.charm.land/reference/environment-variables))
+- With a shared `crush server` backend, --yolo is first-wins per workspace. ([source](https://crush.charm.land/advanced/sessions))
+- `crush run` flags are in `crush run --help` and the docs site CLI reference; check them on the version you install. ([source](https://crush.charm.land/reference/cli-reference))
+- Since 1.0.0, `crush run` refuses commands on the dangerous list (curl, ssh, sudo, package managers) unless run with `-yy`; edit the list with `permissions block` / `permissions unblock` in crushrc. ([source](https://crush.charm.land/configuration/options))
 
 ## Sources
 
+- <https://crush.charm.land/advanced/global-context>
+- <https://crush.charm.land/advanced/metrics>
+- <https://crush.charm.land/advanced/sessions>
+- <https://crush.charm.land/configuration>
+- <https://crush.charm.land/configuration/options>
+- <https://crush.charm.land/configuration/permissions>
+- <https://crush.charm.land/reference/cli-reference>
+- <https://crush.charm.land/reference/environment-variables>
 - <https://github.com/charmbracelet/crush>
 - <https://github.com/charmbracelet/crush/blob/main/LICENSE.md>
-- <https://github.com/charmbracelet/crush/blob/main/internal/app/app.go>
-- <https://github.com/charmbracelet/crush/blob/main/internal/cmd/login.go>
 - <https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go>
+- <https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/login.go>
+- <https://raw.githubusercontent.com/charmbracelet/crush/main/internal/cmd/run.go>
 <!-- END GENERATED: agent:crush -->
 
 ---
